@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Trilha de estudos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Trilha">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: calmo e encorajador, um app de estudo que dá vontade de abrir de manhã
+   IDEA um caderno de estudos com anel de meta diária, como um app de hábito bem feito
+   PICTURE o anel da meta de hoje e a lista do que fazer, logo no primeiro olhar
+   COLOUR fundo branco quente, tinta quase preta, um verde-azulado de ação; cada trilha com sua cor suave
+   TYPE Plus Jakarta Sans em quatro tamanhos
+   LAYOUT celular primeiro: barra de abas embaixo, uma coluna; no desktop abas no topo e duas colunas */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#0f1011);--card:light-dark(#fff,#18191b);--ink:light-dark(#18181b,#ededee);--mute:light-dark(#6b6b72,#9a9aa2);--line:light-dark(#ebebe7,#2a2b2e);--track:light-dark(#efefeb,#26272a);--soft:light-dark(#f4f4f1,#1f2022);--acc:light-dark(#0f9f84,#2cc8a6);--acc-ink:#fff;--bad:light-dark(#e5484d,#ff6b70);--good:light-dark(#0f9f84,#2cc8a6);--c-rust:light-dark(#e8590c,#ff8a4c);--c-web3:light-dark(#e0a100,#ffc53d);--c-sol:light-dark(#7c5cff,#a08bff);--c-sd:light-dark(#2f6fed,#6b9bff);--c-ai:light-dark(#0f9f84,#2cc8a6);--c-fde:light-dark(#d6409f,#f37bc4);--r:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto}
+.band{padding:24px max(4vw,16px,env(safe-area-inset-left)) 32px}
+.appbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.appbar .wrap{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px)}
+.marca{font-weight:800;font-size:20px;letter-spacing:-.02em;margin-right:auto;display:flex;align-items:center;gap:8px}
+.marca i{width:22px;height:22px;border-radius:7px;background:var(--acc);display:inline-block}
+.pill{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--soft);font-variant-numeric:tabular-nums}
+.pill svg{width:16px;height:16px}
+nav.abas{display:flex;gap:4px}
+nav.abas a{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
+nav.abas a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.abas a.atual{color:var(--ink);background:var(--soft)}
+nav.abas a:hover{color:var(--ink)}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,36px);font-weight:800;margin:4px 0 16px}
+h2{font-size:22px;font-weight:800;margin:0 0 6px}
+h3{font-size:19px;font-weight:700;margin:0 0 6px}
+h4{font-size:16px;margin:16px 0 6px}
+p{margin:0 0 10px}
+.dica,small{color:var(--mute);font-size:14px}
+.secao{margin-top:36px}
+.painel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.anel{position:relative;width:132px;height:132px}
+.anel-txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.anel-txt b{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.anel-txt span{font-size:13px;color:var(--mute)}
+.arco{transition:stroke-dashoffset .8s ease}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.btn,button,select{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}
+button:disabled{opacity:.45;cursor:default}
+.pri,button.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.pri:hover{filter:brightness(1.05);border-color:var(--acc)}
+.grande{min-height:52px;padding:12px 24px;font-size:17px;border-radius:14px}
+button.ativo{background:var(--bad);border-color:var(--bad);color:#fff}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:2px}
+textarea,input{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+textarea:focus,input:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);box-shadow:none}
+select{padding-right:12px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.titulo-sec{display:flex;justify-content:space-between;align-items:baseline;margin:32px 0 12px}
+.hoje{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tarefa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .15s}
+.tarefa:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.ponto{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 16%,transparent)}
+.tarefa .t{display:grid}.tarefa .t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tarefa .n{font-weight:700;font-size:14px;white-space:nowrap;color:var(--mute)}
+.trilhas{display:grid;gap:10px}
+.trilha{padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.trilha.travada{opacity:.6}
+.tr-top{display:flex;justify-content:space-between;gap:12px;font-size:15px}.tr-top span{color:var(--mute);font-size:14px;white-space:nowrap}
+.tr-bar{height:8px;border-radius:99px;background:var(--track);margin:10px 0 12px;overflow:hidden}.tr-bar i{display:block;height:100%;border-radius:99px;background:var(--c);transition:width .6s}
+.tr-etapas{display:flex;gap:6px;flex-wrap:wrap}
+.etapa{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);text-decoration:none;color:var(--ink)}
+.etapa.ok{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.etapa.off{color:var(--mute)}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:18px}
+.seg a{padding:8px 18px;border-radius:9px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
+.seg a.atual{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.dois{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:20px;align-items:start}
+.lista{display:grid;gap:8px}
+.tema{display:grid;justify-items:start;text-align:left;gap:2px;font-weight:500;border-radius:14px;padding:12px 14px}
+.tema b{font-weight:700}
+.tema.atual{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.tema.feito b::after{content:" ✓";color:var(--good)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,36px);max-width:680px;min-height:280px;display:grid;align-content:start;gap:12px;box-shadow:0 12px 32px -18px rgb(0 0 0/.18)}
+.card .q{font-size:clamp(20px,3vw,24px);font-weight:700;line-height:1.35;margin:0}
+.card .a{font-size:17px;border-top:1px solid var(--line);padding-top:14px;margin:0}
+.card .acoes{margin-top:auto}.card .acoes button{flex:1}
+.vazio{padding:28px;background:var(--card);border:1px dashed var(--line);border-radius:var(--r);max-width:680px}
+.filtro{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-weight:600;font-size:15px}
+.q-apl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.q-apl p{margin:6px 0 12px;font-weight:600;overflow-wrap:anywhere}
+.opcoes{display:flex;gap:8px;flex-wrap:wrap}
+.opcoes button{font-weight:500}
+.opcoes .certa{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}
+.opcoes .errada{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.expl{background:var(--soft);padding:10px 14px;border-radius:10px;font-weight:400!important;margin-top:12px!important}
+.passos{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:14px 0}
+.passos button{min-height:36px;padding:4px 12px;font-size:14px;border-radius:999px}
+.passos .atual button{border-color:var(--c-sd);background:color-mix(in srgb,var(--c-sd) 12%,var(--card))}
+.passos .ok button::after{content:" ✓";color:var(--good)}
+.passo{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.dicas{background:var(--soft);border-radius:10px;padding:10px 12px 10px 30px;font-size:15px}
+.tog{display:flex;gap:8px;align-items:center;font-size:15px;margin:6px 0 10px}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.quadro{height:360px;border:1px solid var(--line);border-radius:12px;background-color:var(--card);background-image:radial-gradient(var(--track) 1.2px,transparent 1.2px);background-size:20px 20px;margin:8px 0;touch-action:none}
+.qbar{display:flex;gap:6px;flex-wrap:wrap}.qbar input{width:auto;flex:1 1 140px}.qbar button,.qbar select{min-height:40px;padding:6px 12px;font-size:14px}
+.no rect{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.no text{font-size:14px;fill:var(--ink);pointer-events:none;font-family:inherit}
+.no{cursor:grab}.no.sel rect{stroke:var(--acc);stroke-width:3}.no.orig rect{fill:color-mix(in srgb,var(--c-sd) 18%,var(--card))}
+.vazioq{fill:var(--mute);font-size:15px}
+.campo{position:relative}.mic{position:absolute;right:8px;bottom:14px;min-height:36px;padding:4px 12px;font-size:14px}
+.aval{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;margin-top:16px;padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.nota{font-size:52px;font-weight:800;line-height:1;color:var(--acc)}.nota small{font-size:18px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cols ul{padding-left:18px;margin:6px 0}
+.ok li::marker{color:var(--good)}.falta li::marker{color:var(--bad)}
+.chk{display:grid;gap:8px;margin:8px 0 12px}.chk label{display:flex;gap:10px;align-items:flex-start}
+.simtopo{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.relogio{font-size:36px;font-weight:800;font-variant-numeric:tabular-nums}.relogio.fim{color:var(--bad)}
+.pressao{border-left:4px solid var(--c-fde);padding:10px 14px;background:var(--soft);border-radius:0 10px 10px 0;font-weight:600}
+.hist{padding-left:20px}
+.cmds{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.cmds li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;font-size:15px}
+code{font:500 14px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:3px 7px;border-radius:6px;overflow-wrap:anywhere}
+.cmds code{white-space:nowrap}
+.cmds button{min-height:36px;padding:4px 12px;font-size:14px}
+.diaatual{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;border-top:4px solid var(--c-rust)}
+.como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 20px}
+.como div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;font-size:15px}.como b{display:block;margin-bottom:4px}
+textarea.codigo{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4;white-space:pre;overflow-x:auto;background:var(--soft)}
+.curr{columns:2 280px;column-gap:28px;padding:0;list-style:none;font-size:14px;margin:0}
+.curr li{break-inside:avoid;padding:4px 0;color:var(--mute)}.curr li b{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:6px}
+.curr li.ok{color:var(--ink)}.curr li.ok b{color:var(--good)}.curr li.atual{color:var(--ink);font-weight:700}.curr li.atual b{color:var(--c-rust)}
+.backup{max-width:680px;margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}.backup summary{cursor:pointer;font-weight:600}.backup textarea{margin-top:8px}
+#status{font-size:13px;color:var(--mute);margin:0;text-align:center}
+footer{padding:8px 16px 24px}
+@media(max-width:720px){
+  nav.abas{position:fixed;left:0;right:0;bottom:0;z-index:20;justify-content:space-around;gap:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  nav.abas a{flex:1;flex-direction:column;gap:2px;padding:6px 2px;font-size:12px;border-radius:12px;background:none!important}
+  nav.abas a svg{width:24px;height:24px}
+  nav.abas a.atual{color:var(--acc)}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .dois,.como,.cols,.aval{grid-template-columns:minmax(0,1fr)}
+  .hoje{grid-template-columns:minmax(0,1fr)}
+  .cmds li{grid-template-columns:minmax(0,1fr) auto}.cmds li span{grid-column:1/-1}
+}
+@media(max-width:480px){.hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.hero .chips{justify-content:center}.hero .grande{width:100%}.pill .rot{display:none}}
+@media(prefers-reduced-motion:reduce){.arco,.tr-bar i,.tarefa{transition:none}}
+</style>
+</head>
+<body>
+<header class="appbar"><div class="wrap">
+  <span class="marca"><i></i>Trilha</span>
+  <nav class="abas"><a href="#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></a><a href="#revisar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="13" height="15" rx="2"/><path d="M8 3h11a1 1 0 0 1 1 1v13"/></svg><span>Revisar</span></a><a href="#explicar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/></svg><span>Praticar</span></a><a href="#design"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v3a2 2 0 0 0 2 2H14"/></svg><span>Design</span></a><a href="#codigo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/></svg><span>Código</span></a></nav>
+  <span class="pill" title="Dias seguidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="var(--c-rust)"/></svg><b id="streak">0</b></span>
+  <span class="pill" title="XP total"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="var(--c-web3)"/></svg><b id="xp">0</b><span class="rot">XP</span></span>
+</div></header>
+<main>
+<section id="v-mapa" class="band"><div class="wrap">
+  <h1 id="ola">Olá, Rodrigo</h1>
+  <div class="hero" id="meta"></div>
+  <div class="titulo-sec"><h2>Para hoje</h2></div>
+  <div class="hoje" id="hoje"></div>
+  <div class="titulo-sec"><h2>Suas trilhas</h2><small>Solana libera com 50% de Web3</small></div>
+  <div class="trilhas" id="trilhas"></div>
+</div></section>
+<section id="v-codigo" class="band" hidden><div class="wrap">
+  <h2>Código</h2>
+  <p>O código de verdade você escreve no seu editor e roda no seu terminal, com o Rust da sua máquina. Este painel não compila Rust: ele mostra o desafio do dia e acompanha o progresso. Quem conduz no terminal é a CLI <code>trilha</code>, dentro do repo <code>learning-rust</code>.</p>
+  <div class="como"><div><b>1. No terminal</b><code>trilha hoje --abrir</code> abre a pasta do dia no Zed ou VS Code.</div><div><b>2. No editor</b>Você implementa as funções até os testes passarem; <code>trilha watch</code> roda os testes a cada salvamento.</div><div><b>3. Fechar o dia</b><code>trilha done --push</code> valida, commita e sobe. Depois marque aqui embaixo.</div></div>
+  <div class="dois"><div class="diaatual" id="coddia"></div><div><ul class="cmds" id="codcmds"></ul><button class="pri" id="codfeito" type="button">Concluí o dia</button></div></div>
+  <h3 class="secao">Treino rápido no navegador</h3>
+  <p class="dica">Exercícios curtos para escrever Rust aqui mesmo. O Claude revisa como um compilador e um revisor fariam, mas não é compilado: o veredito final é o <code>cargo</code> no seu terminal.</p>
+  <div class="dois"><div class="lista" id="exlista"></div><div id="expainel"></div></div>
+  <h3 class="secao">Os 120 dias</h3>
+  <ol class="curr" id="codlista"></ol>
+</div></section>
+<section id="v-revisar" class="band" hidden><div class="wrap">
+  <h2>Revisar</h2><p class="dica">Revisão espaçada: acertou, o card volta em 1, 3, 7, 14, 30 e 60 dias. Errou, volta amanhã. Até 10 cards novos por dia.</p>
+  <label class="filtro">Linha <select id="filtro"><option value="">Todas</option><option value="rust">Rust</option><option value="web3">Web3</option><option value="solana">Solana</option><option value="sd">System Design</option></select></label>
+  <div id="cardbox"></div>
+</div></section>
+<section id="v-explicar" class="band" hidden><div class="wrap">
+  <div class="seg"><a href="#explicar">Explicar</a><a href="#aplicar">Aplicar</a></div>
+  <h2>Explicar com suas palavras</h2><p class="dica">O Claude corrige pela rubrica do tema: só conta o que você explica, não a palavra solta. Nota 7 ou mais conclui a estação.</p>
+  <div class="dois"><div class="lista" id="explista"></div><div id="exppainel"><p class="dica">Escolha um tema ao lado.</p></div></div>
+</div></section>
+<section id="v-aplicar" class="band" hidden><div class="wrap">
+  <div class="seg"><a href="#explicar">Explicar</a><a href="#aplicar">Aplicar</a></div>
+  <h2>Aplicar</h2><p class="dica">Prever o erro do compilador, achar a falha, estimar números. A primeira resposta é a que conta para o XP.</p>
+  <div id="aplista"></div>
+</div></section>
+<section id="v-design" class="band" hidden><div class="wrap">
+  <div class="seg"><a href="#design">Guiado</a><a href="#simular">Simulação</a></div>
+  <h2>System Design</h2><p class="dica">Roteiro em 7 passos. No passo 5 você desenha. Tire as dicas quando estiver pronto; a correção final avalia o design inteiro.</p>
+  <div class="dois"><div class="lista" id="sdlista"></div><div id="sdpainel"></div></div>
+</div></section>
+<section id="v-simular" class="band" hidden><div class="wrap">
+  <div class="seg"><a href="#design">Guiado</a><a href="#simular">Simulação</a></div>
+  <h2>Simular</h2>
+  <div id="simbox"></div>
+</div></section>
+</main>
+<footer><p id="status">Carregando…</p></footer>
+<script>
+const CARDS=[
+["ru1","rust","O que é ownership?","Cada valor tem um único dono. Quando o dono sai de escopo, o valor é liberado (drop)."],
+["ru2","rust","Move vs Copy?","Tipos Copy (inteiros, bool, char, &T) são copiados. Os outros (String, Vec) são movidos e a variável antiga não pode mais ser usada."],
+["ru3","rust","& vs &mut?","Muitos & ao mesmo tempo, ou exatamente um &mut. Nunca os dois juntos."],
+["ru4","rust","String vs &str?","String é dona do texto, fica no heap e pode crescer. &str é um empréstimo de um trecho de texto."],
+["ru5","rust","Option<T> serve para quê?","Valor que pode faltar: Some(v) ou None. Substitui o null."],
+["ru6","rust","Result<T, E> e o operador ?","Ok(v) ou Err(e). O ? devolve o erro para quem chamou, convertendo com From."],
+["ru7","rust","match precisa ser exaustivo?","Sim. O compilador exige tratar todas as variantes; _ cobre o resto."],
+["ru8","rust","trait em uma frase?","Conjunto de métodos que um tipo implementa. Parecido com interface."],
+["ru9","rust","impl Trait vs dyn Trait?","impl: tipo concreto escolhido na compilação (dispatch estático). dyn: decidido em execução via vtable, atrás de Box ou &."],
+["ru10","rust","Lifetime 'a serve para quê?","Descrever ao compilador por quanto tempo uma referência vale em relação a outras. Não muda o tempo de vida, só descreve."],
+["ru11","rust","Box, Rc e Arc?","Box: dono único no heap. Rc: vários donos numa thread. Arc: vários donos entre threads (contador atômico)."],
+["ru12","rust","RefCell?","Empréstimo checado em execução (borrow, borrow_mut). Violar a regra dá panic."],
+["ru13","rust","Send e Sync?","Send: pode ser movido para outra thread. Sync: &T pode ser compartilhado entre threads."],
+["ru14","rust","Iteradores são preguiçosos?","Sim. map e filter não fazem nada até um consumidor como collect, sum ou for."],
+["ru15","rust","Closure com move?","Captura as variáveis por valor, tomando posse. Necessário em threads e tasks."],
+["ru16","rust","unwrap em produção?","Só onde é impossível falhar. Em input externo use ? ou trate o erro: unwrap faz panic."],
+["ru17","rust","cargo test, clippy e fmt?","test roda os testes; clippy aponta bugs e código não idiomático; fmt formata."],
+["ru18","rust","Vec::with_capacity?","Reserva memória antes e evita realocações quando você já sabe o tamanho."],
+["wb1","web3","O que é uma blockchain?","Registro de transações replicado entre nós, em blocos encadeados por hash, que ninguém reescreve sozinho."],
+["wb2","web3","Função de hash criptográfica?","Mesmo input, mesmo output; uma mudança mínima muda tudo; impossível inverter na prática. Ex.: SHA-256, Keccak."],
+["wb3","web3","Chave privada e chave pública?","A privada assina. A pública verifica a assinatura e gera o endereço. Quem tem a privada controla os fundos."],
+["wb4","web3","O que é uma transação?","Mensagem assinada que muda o estado da rede (transferir, chamar contrato) e paga uma taxa."],
+["wb5","web3","Consenso?","Como os nós concordam sobre a ordem dos blocos: proof of work, proof of stake."],
+["wb6","web3","Merkle tree?","Árvore de hashes que resume muitas transações num hash só e prova que uma delas está incluída."],
+["wb7","web3","Modelo de contas vs UTXO?","Contas: saldo por endereço (Ethereum, Solana). UTXO: saídas não gastas (Bitcoin)."],
+["wb8","web3","Gas e taxas?","Preço do processamento. Ethereum: gas usado × preço do gas. Solana: taxa base + priority fee."],
+["wb9","web3","Nonce no Ethereum?","Contador de transações da conta. Garante a ordem e impede replay."],
+["wb10","web3","Smart contract?","Programa que roda na blockchain e muda estado pelas próprias regras. O código é público."],
+["wb11","web3","RPC de um nó?","API JSON-RPC para ler estado e enviar transações (ex.: eth_getBalance, getSlot)."],
+["wb12","web3","Carteira custodial vs não custodial?","Custodial: um terceiro guarda as chaves. Não custodial: você guarda."],
+["wb13","web3","Stablecoin?","Token atrelado a um ativo, como o USDC ao dólar."],
+["wb14","web3","L1 vs L2?","L1 é a rede base. L2 processa fora e publica provas ou resumos na L1 para escalar."],
+["r1","solana","O que guarda estado em Solana?","Contas. O programa não tem estado."],
+["r2","solana","Quem pode alterar os dados de uma conta Solana?","Só o programa dono (owner) da conta."],
+["r3","solana","Para que servem os 8 primeiros bytes de uma conta Anchor?","Discriminator: identifica o tipo da conta."],
+["r4","solana","space de uma conta com Pubkey + u64?","8 + 32 + 8 = 48 bytes."],
+["r5","solana","O que é o IDL?","Spec JSON das instruções, contas e tipos, gerada no build. Equivale à ABI ou ao OpenAPI."],
+["r6","solana","O que Signer<'info> garante?","Que aquela chave assinou a transação. Não garante que é dona de nada."],
+["r7","solana","O que has_one = owner checa?","Que conta.owner == contas.owner.key()."],
+["r8","solana","O que é um PDA?","Endereço derivado de seeds + ID do programa, sem chave privada. Só o programa assina por ele."],
+["r9","solana","Por que incluir user.key() nas seeds?","Para ter um PDA por usuário, e não um único para o programa todo."],
+["r10","solana","O que é o bump?","Byte que tira o endereço da curva ed25519. Guarde-o ou use ctx.bumps."],
+["r11","solana","O que é CPI?","Um programa chamando outro (System, Token etc.)."],
+["r12","solana","Como um PDA assina uma CPI?","CpiContext::new_with_signer com seeds + bump."],
+["r13","solana","O que é uma ATA?","Conta de token derivada de carteira + mint, que guarda o saldo de um token SPL."],
+["r14","solana","close = user faz o quê?","Zera a conta e manda os lamports (rent) para user. Sem has_one, vira saque."],
+["r15","solana","Por que checked_add em saldo?","+= pode estourar. checked_add devolve None e você retorna erro."],
+["r16","solana","emit! serve para quê?","Registrar eventos no log da transação, para indexadores."],
+["r17","rust","E0382 significa?","Uso de valor depois de move."],
+["r18","rust","E0502 significa?","Empréstimo &mut enquanto existe um & vivo."],
+["r19","rust","E0499 significa?","Dois &mut ao mesmo tempo."],
+["r20","rust","E0373 em thread::spawn?","A closure empresta algo local que pode morrer antes. Use move."],
+["r21","rust","\"future cannot be sent between threads safely\" com Mutex?","std::sync::MutexGuard atravessando um .await dentro de tokio::spawn."],
+["r22","rust","Divisão inteira por zero em Rust?","Panic. Em f64 dá NaN ou inf, sem panic."],
+["r23","rust","anyhow ou thiserror na borda de uma API?","thiserror: enum tipado que vira status HTTP. anyhow fica nas camadas internas e em binários."],
+["r24","rust","std::sync::Mutex ou tokio::sync::Mutex?","std se a seção crítica é curta e não cruza .await. tokio só se precisar segurar o lock num .await (melhor ainda: não segurar lock em I/O)."],
+["w1","web3","processed, confirmed, finalized?","processed: visto por um nó. confirmed: votado pela supermaioria. finalized: enraizado, sem rollback prático. Crédito de dinheiro só em finalized."],
+["w2","web3","Por que um indexador precisa de idempotência?","Reconexão e backfill reprocessam eventos. Chave única (assinatura + índice do evento) evita crédito duplicado."],
+["w3","web3","O que é reorg?","A cadeia troca de fork e blocos que você viu deixam de valer. Quem consome antes da finalidade precisa desfazer."],
+["s1","sd","Latência: memória vs SSD vs rede no mesmo datacenter vs entre continentes?","~100 ns; ~100 µs; ~0,5 ms; ~100–150 ms."],
+["s2","sd","Segundos num dia (para estimativas)?","~86.400, arredonde para 10⁵. 1 milhão por dia ≈ 12 por segundo."],
+["s3","sd","Cache-aside em uma frase?","A aplicação lê do cache; se faltar, lê do banco e grava no cache. Escritas invalidam a chave."],
+["s4","sd","O que é cache stampede e como evitar?","Muitas requisições recalculam a mesma chave que expirou. Lock por chave, TTL com jitter ou refresh antecipado."],
+["s5","sd","Consistent hashing resolve o quê?","Adicionar ou remover um nó move só ~1/N das chaves, não todas."],
+["s6","sd","Replicação vs sharding?","Replicação copia os mesmos dados (leitura e disponibilidade). Sharding divide os dados (escrita e volume)."],
+["s7","sd","CAP na prática?","Durante uma partição de rede, escolha entre consistência e disponibilidade. Fora dela, o trade-off é latência vs consistência."],
+["s8","sd","Para que serve uma fila entre serviços?","Desacoplar, absorver picos e reprocessar. Custo: entrega pelo menos uma vez, então o consumidor precisa ser idempotente."],
+["s9","sd","Token bucket em uma frase?","Balde com N fichas que reabastece a uma taxa fixa. Cada requisição gasta uma; sem ficha, 429."],
+["s10","sd","Chave de idempotência?","O cliente manda um id único por operação. O servidor guarda o resultado e devolve o mesmo em repetições."],
+["s11","sd","Fan-out na escrita vs na leitura (feed)?","Escrita: empurra o post para o feed de cada seguidor (leitura rápida, caro para celebridades). Leitura: monta o feed na hora (escrita barata, leitura cara). Híbrido para celebridades."],
+["s12","sd","SQL ou NoSQL?","SQL: relações, transações, consultas variadas. NoSQL chave-valor ou wide-column: acesso por chave em escala enorme e esquema flexível."],
+["s13","sd","O que um CDN resolve?","Serve conteúdo estático perto do usuário: menos latência e menos carga na origem."],
+["s14","sd","Base62 com 7 caracteres dá quantas URLs?","62⁷ ≈ 3,5 trilhões."],
+["s15","sd","P99 de latência?","99% das requisições respondem abaixo desse valor. Mostra a cauda que a média esconde."],
+["s16","sd","Write-ahead log?","Grava a intenção num log append-only antes de aplicar. Depois de um crash, reaplica o log."]
+];
+
+const EXPLICAR=[
+["e9","rust","Option e Result","Explique Option e Result e como o operador ? simplifica o tratamento de erros.",["Option representa valor que pode faltar (Some/None)","Result representa sucesso ou erro (Ok/Err)","O compilador obriga a tratar os dois casos","? devolve o erro cedo para quem chamou","? converte o erro com From; unwrap faz panic e deve ser evitado com input externo"]],
+["e10","web3","Assinatura de transação","Explique como uma carteira autoriza uma transação sem revelar a chave privada.",["A chave privada assina o conteúdo (hash) da transação","Qualquer um verifica a assinatura com a chave pública","O endereço deriva da chave pública","A rede rejeita transação com assinatura inválida","A chave privada nunca sai da carteira"]],
+["e11","web3","Vida de uma transação","Descreva o que acontece entre enviar uma transação e ela ficar final.",["Carteira assina e envia via RPC","Nó valida e repassa (mempool no Ethereum, líder na Solana)","Entra num bloco proposto","Recebe confirmações / votos","Fica final; antes disso pode ser descartada num reorg"]],
+["e1","rust","Ownership e borrowing","Explique como ownership e borrowing evitam data races e uso de memória já liberada.",["Cada valor tem um único dono","Atribuir ou passar por valor move a posse","Muitos & ou exatamente um &mut ao mesmo tempo","O valor é liberado quando o dono sai de escopo (drop)","Por isso não há data race nem use-after-free, checado em compilação"]],
+["e2","rust","Lock e .await","Por que segurar um lock durante uma chamada de rede é um problema num serviço async?",["Toda requisição que precisa do lock fica esperando a chamada mais lenta","Throughput cai para uma requisição por vez naquele trecho","Com std::sync::Mutex o future nem é Send dentro do tokio::spawn","Correção: fazer o I/O fora do lock e travar só para ler ou escrever","Para cache muito lido: RwLock ou mapa particionado"]],
+["e3","solana","PDA","Explique o que é um PDA e por que um cofre usa um.",["Endereço derivado de seeds + ID do programa","Fora da curva ed25519, sem chave privada","Só o programa assina por ele (invoke_signed / new_with_signer)","Endereço determinístico: dá para recalcular a partir das seeds","Cofre com PDA: só o programa move os fundos, e as seeds incluem o usuário"]],
+["e4","web3","Finalidade num depósito","Como um backend de exchange decide quando creditar um depósito on-chain?",["Não creditar no primeiro bloco visto","Esperar finalidade (finalized) ou N confirmações conforme a chain","Reorg pode desfazer o que foi visto antes disso","Crédito idempotente: chave única por transação e evento","Reconciliação periódica contra o saldo on-chain"]],
+["e5","sd","Consistent hashing","Explique consistent hashing e quando usar.",["Nós e chaves mapeados num anel de hash","Cada chave vai para o próximo nó no sentido do anel","Adicionar ou remover nó move só ~1/N das chaves","Nós virtuais para equilibrar a carga","Usado em caches distribuídos e sharding"]],
+["e6","sd","Fan-out do feed","Compare fan-out na escrita e na leitura para o feed de uma rede social.",["Na escrita: post copiado para a timeline de cada seguidor","Leitura rápida, escrita cara, problema com celebridades","Na leitura: feed montado na hora a partir de quem você segue","Escrita barata, leitura cara e lenta","Híbrido: escrita para a maioria, leitura para celebridades"]],
+["e7","sd","Rate limiter","Explique como um rate limiter distribuído funciona.",["Algoritmo: token bucket ou janela deslizante","Contadores num armazenamento compartilhado e rápido (ex.: Redis)","Operação atômica para não perder contagem","Chave por usuário, IP ou API key","Resposta 429 com Retry-After"]],
+["e8","sd","Idempotência","Explique idempotência em APIs de pagamento.",["Repetir a mesma requisição não pode cobrar duas vezes","Cliente envia uma chave de idempotência","Servidor guarda chave + resultado e devolve o mesmo","Retentativas e timeouts tornam isso obrigatório","Filas com entrega pelo menos uma vez exigem consumidor idempotente"]]
+];
+
+const APLICAR=[
+["b1","rust","Qual tipo permite vários donos de um mesmo valor entre threads?",["Box<T>","Rc<T>","Arc<T>","&mut T"],2,"Arc usa contador atômico. Rc só serve numa thread."],
+["b2","rust","fn f(s: String) e você chama f(nome) duas vezes seguidas. O que acontece?",["Compila","E0382 na segunda chamada","E0502","Panic em execução"],1,"A primeira chamada move nome. Passe &str ou clone de propósito."],
+["b3","rust","v.iter().map(|x| x * 2); sozinho numa linha. O que acontece?",["Dobra os valores de v","Não faz nada e o compilador avisa (unused must_use)","Erro E0308","Panic"],1,"Iteradores são preguiçosos: falta um consumidor como collect."],
+["b4","web3","Você perdeu a chave privada de uma carteira não custodial. E agora?",["O suporte recupera","Os fundos ficam inacessíveis sem a seed phrase","A rede devolve em 30 dias","Basta gerar a mesma chave de novo pelo endereço"],1,"Não existe recuperação central. Sem chave ou seed, sem acesso."],
+["b5","web3","Duas transações Ethereum da mesma conta com o mesmo nonce. O que acontece?",["As duas entram","Só uma pode entrar; a outra é descartada ou substituída","As duas falham sempre","O nonce é ignorado"],1,"O nonce ordena e impede replay; mesmo nonce = substituição."],
+["a1","rust","let names = vec![..]; let moved = names; println!(\"{}\", names.len()); — o que acontece?",["E0382","E0502","Compila","E0499"],0,"names foi movido para moved. Use moved ou empreste com &names."],
+["a2","rust","let first = &balances[0]; balances.push(300); println!(\"{first}\"); — o que acontece?",["Compila","E0502","E0597","E0373"],1,"push pede &mut enquanto first (um &) ainda está vivo."],
+["a3","rust","let first = &v[0]; println!(\"{first}\"); v.push(20); — o que acontece?",["E0502","E0499","Compila","E0382"],2,"O empréstimo termina no último uso (NLL), antes do push."],
+["a4","rust","fn longest_symbol() -> &str { let s = String::from(\"BONK\"); &s } — o que acontece?",["E0106","Compila","E0308","E0599"],0,"Falta lifetime. E mesmo com 'static daria erro: s é local. Retorne String."],
+["a5","rust","thread::spawn(|| println!(\"{wallet}\")) com wallet local — o que acontece?",["Compila","E0382","E0373","E0597"],2,"A closure pode viver mais que wallet. Use move."],
+["a6","rust","let a = &mut v; let b = &mut v; a.push(4); b.push(5); — o que acontece?",["E0502","E0499","Compila","E0505"],1,"Dois &mut vivos ao mesmo tempo."],
+["a7","rust","let n: u64 = s.parse(); — o que acontece?",["E0308","Compila","E0277","E0425"],0,"parse devolve Result. Use s.parse()?."],
+["a8","rust","Mutex do std travado e depois .await dentro de tokio::spawn — o que acontece?",["Compila e funciona","Deadlock garantido","Erro: future cannot be sent between threads safely","E0499"],2,"MutexGuard do std não é Send. Solte o lock antes do .await."],
+["a9","rust","Um provedor de preço leva 5 s, chamado em sequência e sem timeout. Correção principal?",["Aumentar o pool de threads","join_all + timeout por provedor, usando quem respondeu","Trocar Mutex por RwLock","Cachear por 24 h"],1,"A latência vira a soma de todos; um provedor travado trava a requisição para sempre."],
+["a10","solana","Anchor: Withdraw tem user: Signer e vault com seeds, sem has_one. Risco?",["Nenhum, Signer basta","Qualquer signer saca de qualquer cofre","Só falha na devnet","O bump fica errado"],1,"Signer prova que assinou, não que é o dono. Use has_one = owner."],
+["a11","web3","Depósito visto em processed. Quando creditar o usuário?",["Imediatamente","Após finalized (ou N confirmações), de forma idempotente","Depois de 1 minuto","Quando o usuário pedir"],1,"Antes da finalidade um fork pode desfazer a transação."],
+["a12","sd","100 milhões de URLs novas por mês, 500 bytes cada. Armazenamento em 5 anos?",["~300 MB","~3 TB","~30 TB","~300 TB"],1,"100M × 12 × 5 = 6 × 10⁹ registros × 500 B = 3 × 10¹² B ≈ 3 TB (sem contar réplicas)."],
+["a13","sd","10 milhões de requisições de leitura por dia. Média por segundo?",["~12","~115","~1.150","~11.500"],1,"10⁷ / 10⁵ ≈ 100; com 86.400 s dá ~115."],
+["a14","sd","Usuário com 50 milhões de seguidores posta. Melhor estratégia de feed?",["Fan-out na escrita para todos","Fan-out na leitura para essa conta","Mandar e-mail","Shardear por data"],1,"Empurrar para 50M timelines é caro e lento. Celebridades entram no feed na hora da leitura."],
+["a15","sd","Cache-aside: o banco foi atualizado. O que fazer com o cache?",["Nada, o TTL resolve sempre","Invalidar (apagar) a chave","Dobrar o TTL","Reiniciar o Redis"],1,"Apagar a chave faz a próxima leitura buscar o valor novo."]
+];
+
+const SD=[
+{id:"url",nome:"Encurtador de URL",nivel:"Clássico",linha:"sd",
+ enunciado:"Projete um encurtador de URL como o bit.ly: 100 milhões de links novos por mês e leitura 100 vezes maior que escrita.",
+ passos:[
+  ["Requisitos","Liste requisitos funcionais e não funcionais. O que fica fora do escopo?",["Funcionais: criar link curto, redirecionar, expiração opcional, alias personalizado","Não funcionais: redirecionamento com baixa latência, alta disponibilidade","Leitura ~100× escrita","Fora: analytics detalhado, ou declarado como extensão"],["Pergunte sobre expiração e alias.","Quem lê é muito mais do que quem escreve: isso guia tudo."]],
+  ["Estimativas","Calcule QPS de escrita e leitura, armazenamento em 5 anos e tamanho da chave.",["Escrita ~40/s, leitura ~4.000/s","~6 bilhões de links em 5 anos","~500 B por registro → ~3 TB","Base62 com 7 caracteres ≈ 3,5 trilhões de combinações"],["100M/mês ÷ 2,6M s/mês ≈ 40/s.","62⁷ ≈ 3,5 × 10¹²."]],
+  ["API","Defina os endpoints.",["POST /links {url, alias?, expira?} → código","GET /{codigo} → 301 ou 302 para a URL","301 cacheável vs 302 para contar cliques","Auth/rate limit na criação"],["301 deixa o navegador cachear; 302 passa sempre por você."]],
+  ["Modelo de dados","Escolha o banco e o esquema.",["Tabela codigo → url, criado_em, expira_em, dono","Acesso por chave: KV ou wide-column escala bem","Índice único no código","SQL também serve no início"],["A consulta principal é por chave exata."]],
+  ["Arquitetura","Desenhe o sistema no quadro e explique o caminho de leitura e o de escrita.",["Load balancer → serviço de API sem estado","Cache (Redis) na frente do banco para leitura","Gerador de IDs sem colisão","CDN/edge opcional para os links mais quentes"],["Desenhe cliente, LB, API, cache, banco e gerador de IDs."]],
+  ["Aprofundamento","Como gerar códigos únicos sem colisão em várias máquinas?",["Contador global distribuído por faixas (cada servidor pega um lote)","Ou hash da URL + checar colisão","Ou Snowflake + base62","Trade-off: previsibilidade dos códigos vs coordenação"],["Faixas pré-alocadas evitam coordenação a cada criação."]],
+  ["Trade-offs e falhas","O que acontece se o cache cair? E se um link viralizar?",["Cache caiu: banco aguenta? replicas de leitura","Hot key: cache local + CDN","Expiração: job de limpeza assíncrono","Abuso: rate limit e lista de bloqueio"],["Pense em pico de tráfego num único link."]]
+ ]},
+{id:"feed",nome:"Feed do Twitter",nivel:"Clássico",linha:"sd",
+ enunciado:"Projete a timeline inicial do Twitter: 300 milhões de usuários ativos por dia, postar e ver o feed de quem você segue.",
+ passos:[
+  ["Requisitos","Quais funcionalidades e números importam?",["Postar, seguir, ver timeline ordenada","Leitura muito maior que escrita","Timeline em < 200 ms","Consistência eventual aceitável"],["Pergunte se a ordem é cronológica ou ranqueada."]],
+  ["Estimativas","QPS de posts e de leitura de timeline, e armazenamento.",["~500M posts/dia → ~6.000/s (picos maiores)","Leitura de timeline na casa de centenas de milhares por segundo","Post ~300 B + mídia em object storage","Seguidores médios ~200, com cauda de celebridades"],["Mídia não vai no banco de posts."]],
+  ["API","Defina os endpoints.",["POST /posts","GET /timeline?cursor=","POST /follow/{id}","Paginação por cursor, não offset"],["Cursor estável evita duplicar itens ao rolar."]],
+  ["Modelo de dados","Onde ficam posts, grafo social e timelines?",["Posts: banco particionado por id","Grafo de seguidores: tabela ou serviço próprio","Timeline materializada em cache (lista de ids por usuário)","Mídia em object storage + CDN"],["A timeline guarda ids, não o post inteiro."]],
+  ["Arquitetura","Desenhe o fluxo de postar e o de ler a timeline.",["Serviço de post grava e publica evento numa fila","Workers de fan-out escrevem nas timelines dos seguidores","Serviço de timeline lê do cache e hidrata os posts","CDN para mídia"],["Desenhe fila e workers de fan-out entre post e timeline."]],
+  ["Aprofundamento","Como lidar com celebridades de 50 milhões de seguidores?",["Fan-out na escrita para contas comuns","Fan-out na leitura para celebridades","Timeline final = cache + merge dos posts das celebridades","Limite de tamanho da timeline em cache"],["Híbrido é a resposta esperada."]],
+  ["Trade-offs e falhas","E se a fila acumular? E usuários inativos?",["Backpressure e workers escaláveis","Não materializar timeline de inativos","Reconstrução sob demanda","Monitorar lag do fan-out"],["Atraso de alguns segundos no feed é aceitável."]]
+ ]},
+{id:"indexer",nome:"Indexador de blockchain",nivel:"Web3",linha:"sd",
+ enunciado:"Projete um serviço que indexa eventos de um programa Solana (ex.: lances de um leilão) e serve uma API de consulta com latência baixa.",
+ passos:[
+  ["Requisitos","O que o indexador precisa garantir?",["Não perder evento","Não duplicar evento","Lidar com reconexão e forks","API de consulta rápida e filtros"],["Pergunte o nível de finalidade aceito pela API."]],
+  ["Estimativas","Volume de eventos, retenção e leitura.",["Eventos por segundo do programa e picos","Tamanho médio do evento","Retenção (meses/anos)","QPS da API"],["Mesmo se for pouco volume, mostre o raciocínio."]],
+  ["API","Defina os endpoints de leitura.",["GET /leiloes/{id}/lances?cursor=","GET /carteiras/{addr}/atividade","Indicar nível de finalidade nos dados","WebSocket/SSE opcional para tempo real"],["Diga se o dado exposto é confirmed ou finalized."]],
+  ["Modelo de dados","Como guardar eventos e checkpoints?",["Tabela de eventos com chave única (assinatura + índice)","Tabela de checkpoint (último slot processado)","Colunas de slot e status de finalidade","Tabelas derivadas para consulta"],["A chave única é o que garante idempotência."]],
+  ["Arquitetura","Desenhe ingestão, armazenamento e API.",["Assinatura via WebSocket do RPC para tempo real","Backfill via RPC histórico pelo último checkpoint","Vários provedores de RPC com fallback","Fila entre ingestão e gravação; API com cache"],["Desenhe RPC, ingestor, fila, banco, API e cache."]],
+  ["Aprofundamento","Como tratar reorg e reconexão sem duplicar nem perder?",["Ao reconectar, backfill do checkpoint até o slot atual","Upsert idempotente pela chave única","Eventos não finalizados marcados e revalidados","Reverter derivados se o slot for abandonado"],["Idempotência + checkpoint + finalidade."]],
+  ["Trade-offs e falhas","RPC caiu, lag cresceu, banco lento?",["Fallback entre provedores e rate limit","Alertar por lag (slot atual − processado)","Reprocessamento seguro graças à idempotência","Custo de RPC vs nó próprio"],["Métrica principal: lag em slots."]]
+ ]}
+];
+
+const EM_BREVE={ai:["RAG sobre documentos","Agente de suporte com ferramentas","Gateway de LLM","Pipeline de avaliação"],fde:["Case de decomposição","Integração com legado","Pitch para cliente","Plano em fases"]};
+
+const CURR=[["Fundamentos", "dupfind: listar e agrupar por tamanho", "Ownership, borrow, Result e ?"], ["Fundamentos", "dupfind: hash SHA-256 em streaming", "I/O em blocos, buffers, crates"], ["Fundamentos", "dupfind: CLI final com relatório", "Argumentos, exit codes, stderr"], ["Fundamentos", "diskdu: tamanho por pasta", "Recursão, structs, métodos"], ["Fundamentos", "diskdu: top N e tamanhos legíveis", "Traits (Display), ordenação"], ["Fundamentos", "diskdu: CLI com clap e erros tipados", "clap, thiserror vs anyhow"], ["Fundamentos", "tarefas: to-do que grava em JSON", "serde, leitura e escrita de arquivo"], ["Fundamentos", "tarefas: estados com enum", "Enums com dados, match exaustivo"], ["Fundamentos", "renomeia-fotos: nome pela data", "Metadata, chrono, operações em lote"], ["Fundamentos", "logscan: filtro de stdin linha a linha", "BufRead, streaming de texto"], ["Fundamentos", "logscan: parsing sem cópia", "Lifetimes, &str, iteradores"], ["Fundamentos", "revisão: refatorar os dias 1–11", "Generics, traits, drill de leitura"], ["Terminal e teclado", "pomodoro: timer no terminal", "std::time, loops, Duration"], ["Terminal e teclado", "pomodoro: atalhos de teclado", "crossterm, raw mode, eventos"], ["Terminal e teclado", "pomodoro: interface TUI", "ratatui, layout, estado da tela"], ["Terminal e teclado", "gitdash: status de todos os repos", "std::process::Command, saída de processos"], ["Terminal e teclado", "gitdash: TUI navegável", "Máquina de estados, eventos"], ["Terminal e teclado", "clipboard: histórico da área de transferência", "arboard, polling, persistência"], ["Terminal e teclado", "sinais: encerramento limpo com Ctrl+C", "signal-hook, Drop, RAII"], ["Terminal e teclado", "trilha v2: melhorar a própria CLI", "Testes de CLI (assert_cmd), refatoração"], ["Concorrência e paralelismo", "hash paralelo com threads", "std::thread, join, move"], ["Concorrência e paralelismo", "pipeline produtor e consumidor", "mpsc, channels"], ["Concorrência e paralelismo", "estado compartilhado e deadlock proposital", "Arc, Mutex, RwLock, Send e Sync"], ["Concorrência e paralelismo", "dupfind com rayon + benchmark", "rayon, hyperfine, medir antes de otimizar"], ["Concorrência e paralelismo", "healthcheck dos teus sites em paralelo", "tokio, reqwest, join_all"], ["Concorrência e paralelismo", "timeouts e retry com backoff", "tokio::time, backoff exponencial"], ["Concorrência e paralelismo", "backup automático ao salvar", "notify, eventos de arquivo"], ["Concorrência e paralelismo", "cancelamento e shutdown gracioso", "select!, CancellationToken"], ["Banco de dados", "estudo-db: horas de estudo no SQLite", "rusqlite, SQL"], ["Banco de dados", "migrações e transações", "Migrations, ACID na prática"], ["Banco de dados", "sqlx async com queries checadas", "sqlx, pool de conexões"], ["Banco de dados", "índices: medir uma consulta lenta", "EXPLAIN, índices"], ["Banco de dados", "importar e exportar CSV em streaming", "csv, memória constante"], ["Banco de dados", "estatísticas dos 120 dias pelo git log", "Processos + banco + relatório"], ["Protocolos", "TCP: servidor echo", "std::net, sockets"], ["Protocolos", "TCP: chat com vários clientes", "tokio, broadcast, desconexão"], ["Protocolos", "framing: protocolo binário com tamanho", "Length-prefix, bytes"], ["Protocolos", "UDP: cliente DNS montando o pacote", "Bytes na mão, big-endian"], ["Protocolos", "UDP: ler a resposta DNS", "Parsing binário, compressão de nomes"], ["Protocolos", "scanner das portas da tua máquina", "TCP connect, concorrência limitada"], ["Protocolos", "HTTP/1.1 na mão: parser de request", "Parsing de protocolo texto"], ["Protocolos", "HTTP/1.1: respostas e keep-alive", "Content-Length, chunked, limites"], ["Protocolos", "HTTP: servidor de arquivos estáticos", "MIME, caminhos seguros"], ["Protocolos", "WebSocket do zero: handshake", "SHA-1, base64, upgrade"], ["Protocolos", "WebSocket: frames, máscara e ping", "Bits e bytes de um frame"], ["Protocolos", "WebSocket: live-reload das tuas notas", "Juntando notify + WebSocket"], ["Protocolos", "HTTPS com rustls", "TLS na prática, certificados"], ["Protocolos", "revisão: code review de protocolo", "Drill cronometrado"], ["APIs e backend", "API REST do rastreador de estudo", "axum, rotas, extractors"], ["APIs e backend", "validação e erros → status HTTP", "thiserror, IntoResponse"], ["APIs e backend", "autenticação com JWT", "jsonwebtoken, middleware"], ["APIs e backend", "request id e tracing", "tower, tracing, spans"], ["APIs e backend", "rate limit com token bucket", "Middleware próprio, 429"], ["APIs e backend", "cache com TTL e LRU", "moka, invalidação"], ["APIs e backend", "pricesvc: o Drill B corrigido", "Timeouts, join_all, sem lock em I/O"], ["APIs e backend", "ingestão de 1 GB com backpressure", "Canal limitado, memória constante"], ["APIs e backend", "SSE e WebSocket com axum", "Streaming para o cliente"], ["APIs e backend", "testes de integração e carga", "reqwest em testes, oha"], ["APIs e backend", "Docker multi-stage e CI", "Imagem pequena, pipeline"], ["APIs e backend", "métricas e P99", "Prometheus, histogramas"], ["Blockchain backend", "assinatura ed25519", "Hash, chave pública, assinar e verificar"], ["Blockchain backend", "base58 do zero e endereços Solana", "Codificação, checksums"], ["Blockchain backend", "carteira de linha de comando", "Gerar e guardar chave com segurança"], ["Blockchain backend", "cliente JSON-RPC na mão", "getBalance, getSlot, serde"], ["Blockchain backend", "RPC confiável: retry e fallback", "Vários provedores, rate limit"], ["Blockchain backend", "montar e assinar uma transferência", "solana-sdk, blockhash"], ["Blockchain backend", "confirmação e finalidade", "processed, confirmed, finalized"], ["Blockchain backend", "eventos on-chain em streaming", "WebSocket do RPC, logsSubscribe"], ["Blockchain backend", "indexador v1: eventos no banco", "Decodificar eventos, sqlx"], ["Blockchain backend", "indexador: reconexão e backfill", "Idempotência, checkpoint"], ["Blockchain backend", "indexador: forks e reorg", "Reprocessar sem duplicar"], ["Blockchain backend", "API sobre o indexador", "axum + cache"], ["Blockchain backend", "Ethereum: logs e nonce", "alloy, JSON-RPC, eventos"], ["Blockchain backend", "depósitos de exchange", "Confirmações, crédito idempotente"], ["Blockchain backend", "saques: fila e taxas", "Nonce, priority fees, retentativa"], ["Blockchain backend", "gateway de RPC", "Cache, balanceamento, failover"], ["Blockchain backend", "gestão de chaves", "KMS e HSM em conceito, separar quem assina"], ["Blockchain backend", "monitor de carteiras com alertas", "Streaming + regras + notificação"], ["Blockchain backend", "revisão: system design de indexador", "Desenho + defesa oral"], ["Blockchain backend", "revisão: code review de serviço Web3", "Drill cronometrado"], ["Programas Anchor", "Anchor: programa contador", "Setup, IDL, testes"], ["Programas Anchor", "contas e espaço", "Discriminator, InitSpace"], ["Programas Anchor", "PDAs e seeds", "Endereços derivados, bump"], ["Programas Anchor", "cofre: o Drill C corrigido", "has_one, seeds por usuário"], ["Programas Anchor", "cofre: um teste por ataque", "Testes de segurança"], ["Programas Anchor", "erros próprios e eventos", "error_code, emit!"], ["Programas Anchor", "CPI com o System Program", "CpiContext, invoke"], ["Programas Anchor", "tokens SPL e ATA", "Mint, contas de token"], ["Programas Anchor", "escrow: criar o acordo", "PDA dono do cofre"], ["Programas Anchor", "escrow: troca e cancelamento", "new_with_signer, close"], ["Programas Anchor", "leilão: lances em token", "Estado, validações"], ["Programas Anchor", "leilão: prazos e encerramento", "Clock, close, casos de borda"], ["Programas Anchor", "indexar o leilão", "Liga Anchor ao indexador"], ["Programas Anchor", "guarded wallet: política on-chain", "Limites por período, allowlist"], ["Programas Anchor", "guarded wallet: agente que respeita a política", "IA + Web3"], ["Programas Anchor", "checklist de auditoria nos teus programas", "Revisão de segurança"], ["Sistemas", "log append-only (WAL)", "fsync, escrita durável"], ["Sistemas", "KV store: índice em memória", "Modelo Bitcask"], ["Sistemas", "KV store: sobreviver ao kill -9", "Recuperação após crash"], ["Sistemas", "KV store: compactação", "Reescrita segura"], ["Sistemas", "cache LRU do zero", "Lista + mapa, slab de índices"], ["Sistemas", "fila estilo Kafka: segmentos", "Log particionado"], ["Sistemas", "fila: offsets e consumer groups", "At-least-once"], ["Sistemas", "gRPC com tonic", "Protobuf, streaming"], ["Sistemas", "profiling com flamegraph", "Achar o gargalo"], ["Sistemas", "menos alocação, zero-copy", "Bytes, criterion"], ["Sistemas", "unsafe e FFI básico", "Chamar C, invariantes"], ["Sistemas", "revisão: system design de sistemas", "Desenho + defesa oral"], ["Capstone e open source", "capstone: arquitetura e escopo", "Diagrama, decisões"], ["Capstone e open source", "capstone: programa do leilão final", "Anchor"], ["Capstone e open source", "capstone: indexador final", "Streaming + banco"], ["Capstone e open source", "capstone: API final", "axum, cache, rate limit"], ["Capstone e open source", "capstone: front simples", "Integração ponta a ponta"], ["Capstone e open source", "capstone: deploy na devnet", "Docker, CI, link público"], ["Capstone e open source", "open source: compilar o Zed e achar a issue", "Ler codebase grande"], ["Capstone e open source", "open source: o fix", "Reproduzir, corrigir, testar"], ["Capstone e open source", "open source: abrir o PR", "Descrição, review, ajustes"], ["Capstone e open source", "mock: code review de entrevista", "Cronometrado, em inglês"], ["Capstone e open source", "mock: system design de entrevista", "Cronometrado, em inglês"], ["Capstone e open source", "vitrine: README do perfil e post dos 120 dias", "Contar a história"]];
+
+const EXERCICIOS=[
+["c1","Média sem panic","Escreva fn media(v: &[u64]) -> Option<u64> que devolve a média inteira, ou None se o slice estiver vazio.","fn media(v: &[u64]) -> Option<u64> {\n    todo!()\n}"],
+["c2","Contar palavras","Escreva fn contar(texto: &str) -> HashMap<String, usize> que conta cada palavra, ignorando maiúsculas e minúsculas.","use std::collections::HashMap;\n\nfn contar(texto: &str) -> HashMap<String, usize> {\n    todo!()\n}"],
+["c3","Primeira palavra sem alocar","Escreva fn primeira(s: &str) -> &str que devolve a primeira palavra sem criar String nova.","fn primeira(s: &str) -> &str {\n    todo!()\n}"],
+["c4","Tamanho legível","Implemente Display para struct Bytes(u64), mostrando 512 B, 1.5 KB, 3.2 MB ou 1.0 GB.","use std::fmt;\n\nstruct Bytes(u64);\n\nimpl fmt::Display for Bytes {\n    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {\n        todo!()\n    }\n}"],
+["c5","Parser de comandos","Crie enum Comando { Add(String), Done(usize), List } e fn parse(s: &str) -> Result<Comando, String> para entradas como \"add comprar pão\", \"done 3\" e \"list\".","enum Comando {\n    Add(String),\n    Done(usize),\n    List,\n}\n\nfn parse(s: &str) -> Result<Comando, String> {\n    todo!()\n}"],
+["c6","Soma em 4 threads","Some um Vec<u64> grande dividindo o trabalho em 4 threads e juntando o total no fim.","use std::thread;\n\nfn soma_paralela(v: Vec<u64>) -> u64 {\n    todo!()\n}"]
+];
+
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const somaDias=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const INTERVALOS=[1,3,7,14,30,60];
+const NOVOS_POR_DIA=10;
+const DOC="progresso/rodrigo";
+const PWA=!!document.querySelector('link[rel="manifest"]');
+const PRESSAO={
+ url:["Um link viralizou e recebe 50 mil acessos por segundo. O que quebra primeiro e o que você muda?","O produto agora quer cliques por país em tempo real. Como encaixar sem deixar o redirecionamento lento?","O banco principal caiu. O que continua funcionando e o que para?","Como impedir que usem o encurtador para phishing?"],
+ feed:["Uma celebridade com 80 milhões de seguidores posta. Descreva o caminho exato até o feed dos seguidores.","A fila de fan-out está com 10 minutos de atraso. Como você detecta e o que faz?","O feed agora precisa ser ranqueado por relevância, não por ordem cronológica. O que muda?","Um datacenter inteiro caiu. O que o usuário vê?"],
+ indexer:["O provedor de RPC ficou 20 minutos fora. Como você recupera sem duplicar nem perder eventos?","Houve um fork e 3 slots que você indexou foram abandonados. O que acontece com a API?","O volume de eventos subiu 50 vezes num lançamento. Onde está o gargalo?","Um cliente diz que o saldo da sua API diverge do on-chain. Como você investiga?"]
+};
+const NOMES={rust:"Rust",web3:"Web3",solana:"Solana",sd:"System Design"};
+const LIBERA_SOLANA=.5;
+
+let S={codigo:{dia:1,feitos:[],resp:{}},xp:0,dias:[],cards:{},expl:{},apl:{},sd:{},sim:[],novosHoje:{d:"",n:0}};
+let db=null,sample=null,dict=null,salvando=false,pendente=false,timerSalvar=null;
+
+/* ---------- estado ---------- */
+function marcarDia(){const h=hoje();if(!S.dias.includes(h))S.dias.push(h)}
+function ganhar(xp){xp=Math.round(xp);S.xp+=xp;S.xpDia={d:hoje(),n:xpHoje()+xp};marcarDia();salvar();renderTopo()}
+function salvar(){
+  try{localStorage.setItem("trilha-estado",JSON.stringify(S))}catch(e){}
+  if(!db)return;
+  clearTimeout(timerSalvar);
+  timerSalvar=setTimeout(async function gravar(){
+    if(salvando){pendente=true;return}
+    salvando=true;
+    try{await db.doc(DOC).set(JSON.parse(JSON.stringify(S)))}catch(e){setStatus("Não consegui salvar agora; seu progresso fica neste navegador.")}
+    salvando=false;
+    if(pendente){pendente=false;gravar()}
+  },1200);
+}
+function setStatus(t){$("#status").textContent=t}
+function streak(){
+  const set=new Set(S.dias);let d=hoje(),n=0;
+  if(!set.has(d))d=somaDias(d,-1);
+  while(set.has(d)){n++;d=somaDias(d,-1)}
+  return n;
+}
+const nivel=()=>Math.floor(S.xp/250)+1;
+
+/* ---------- topo e mapa ---------- */
+function cardsDevidos(linha){
+  const h=hoje();
+  return CARDS.filter(c=>(!linha||c[1]===linha)&&S.cards[c[0]]&&S.cards[c[0]].due<=h);
+}
+function fixacao(l){const cs=CARDS.filter(c=>c[1]===l);return cs.length?cs.filter(c=>(S.cards[c[0]]?.lvl??0)>=2).length/cs.length:0}
+const solanaLiberada=()=>fixacao("web3")>=LIBERA_SOLANA;
+const bloqueado=l=>l==="solana"&&!solanaLiberada();
+function cardsNovos(linha){return CARDS.filter(c=>(!linha||c[1]===linha)&&!S.cards[c[0]]&&!bloqueado(c[1]))}
+function pct(lista,ok){return lista.length?lista.filter(ok).length/lista.length:0}
+function estacoes(){
+  const ex=l=>pct(EXPLICAR.filter(e=>e[1]===l),e=>(S.expl[e[0]]?.nota??0)>=7);
+  const ap=l=>pct(APLICAR.filter(a=>a[1]===l),a=>S.apl[a[0]]===true);
+  const sdp=id=>{const p=SD.find(x=>x.id===id),r=S.sd[id]||{};return Math.min(1,(Object.keys(r.resp||{}).filter(k=>(r.resp[k]||"").trim().length>20).length/p.passos.length)*.7+((r.nota??0)>=7?.3:0))};
+  const sim=S.sim.length?Math.min(1,Math.max(...S.sim.map(x=>x.nota||0))/8):0;
+  const sol=!solanaLiberada();
+  return [
+    {nome:"Rust",cor:"var(--c-rust)",paradas:[["Conceitos","#revisar",fixacao("rust")],["Explicar","#explicar",ex("rust")],["Aplicar","#aplicar",ap("rust")],...(PWA?[]:[["Código","#codigo",Math.min(1,S.codigo.feitos.length/12)]])]},
+    {nome:"Web3",cor:"var(--c-web3)",paradas:[["Conceitos","#revisar",fixacao("web3")],["Explicar","#explicar",ex("web3")],["Aplicar","#aplicar",ap("web3")]]},
+    {nome:"Solana",cor:"var(--c-sol)",trava:sol?"Libera com 50% de Web3":"",paradas:[["Conceitos","#revisar",fixacao("solana"),sol],["Explicar","#explicar",ex("solana"),sol],["Aplicar","#aplicar",ap("solana"),sol],["Code review","#simular",0,true]]},
+    {nome:"System Design",cor:"var(--c-sd)",paradas:[["Blocos","#revisar",fixacao("sd")],["Explicar","#explicar",ex("sd")],["Estimativas","#aplicar",ap("sd")],["URL","#design",sdp("url")],["Feed","#design",sdp("feed")],["Indexador","#design",sdp("indexer")],["Simulação","#simular",sim]]},
+    {nome:"AI Applied",cor:"var(--c-ai)",trava:"próxima versão",paradas:EM_BREVE.ai.map(n=>[n,"#mapa",0,true])},
+    {nome:"FDE",cor:"var(--c-fde)",trava:"próxima versão",paradas:EM_BREVE.fde.map(n=>[n,"#mapa",0,true])}
+  ];
+}
+const META_DIA=60;
+function xpHoje(){return S.xpDia&&S.xpDia.d===hoje()?S.xpDia.n:0}
+function anel(f,cor,tam,esp){const r=(tam-esp)/2,c=2*Math.PI*r;return `<svg viewBox="0 0 ${tam} ${tam}" width="${tam}" height="${tam}" aria-hidden="true"><circle cx="${tam/2}" cy="${tam/2}" r="${r}" fill="none" stroke="var(--track)" stroke-width="${esp}"/><circle cx="${tam/2}" cy="${tam/2}" r="${r}" fill="none" stroke="${cor}" stroke-width="${esp}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,f))}" transform="rotate(-90 ${tam/2} ${tam/2})" class="arco"/></svg>`}
+function saudacao(){const h=new Date().getHours();return h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"}
+function renderTopo(){
+  const st=streak(),xh=xpHoje();
+  $("#streak").textContent=st;$("#xp").textContent=S.xp.toLocaleString("pt-BR");
+  if(!$("#v-mapa")||$("#v-mapa").hidden)return;
+  $("#ola").textContent=saudacao()+", Rodrigo";
+  $("#meta").innerHTML=`<div class="anel">${anel(xh/META_DIA,"var(--acc)",132,12)}<div class="anel-txt"><b>${xh}</b><span>de ${META_DIA} XP</span></div></div><div class="meta-txt"><h2>${xh>=META_DIA?"Meta de hoje batida.":"Meta de hoje"}</h2><p>${xh>=META_DIA?"Tudo o que vier agora é bônus.":"Faltam "+(META_DIA-xh)+" XP. Uns 15 minutos de revisão e um exercício resolvem."}</p><p class="chips"><span class="chip">Nível ${nivel()}</span><span class="chip">${st} ${st===1?"dia seguido":"dias seguidos"}</span></p><a class="btn pri grande" href="#revisar">Começar pela revisão</a></div>`;
+  const dev=cardsDevidos().length,nov=Math.min(cardsNovos().length,Math.max(0,NOVOS_POR_DIA-(S.novosHoje.d===hoje()?S.novosHoje.n:0)));
+  const tarefas=[
+    ["Revisar",dev+nov?`${dev+nov} cards`:"Em dia",dev?`${dev} vencidos e ${nov} novos`:`${nov} cards novos`,"#revisar","var(--c-rust)"],
+    ...(PWA?[["Aplicar",`${APLICAR.filter(a=>!bloqueado(a[1])&&S.apl[a[0]]===undefined).length} questões`,"Erros do compilador, estimativas, Web3","#aplicar","var(--c-sd)"]]:[["Código",`Dia ${String(S.codigo.dia).padStart(3,"0")}`,CURR[S.codigo.dia-1]?.[1]||"Desafio concluído","#codigo","var(--c-sd)"]]),
+    ["Explicar",`${EXPLICAR.filter(e=>!bloqueado(e[1])&&(!S.expl[e[0]]||S.expl[e[0]].nota<7)).length} temas`,"Escreva com suas palavras","#explicar","var(--c-web3)"],
+    ["System Design",`${SD.filter(p=>(S.sd[p.id]?.nota??0)<7).length} problemas`,"URL, feed, indexador","#design","var(--c-sol)"]
+  ];
+  $("#hoje").innerHTML=tarefas.map(([t,n,d,h,c])=>`<a class="tarefa" href="${h}" style="--c:${c}"><span class="ponto"></span><span class="t"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="n">${esc(n)}</span></a>`).join("");
+  $("#trilhas").innerHTML=estacoes().map(l=>{
+    const ativas=l.paradas.filter(p=>!p[3]),f=ativas.length?ativas.reduce((a,p)=>a+p[2],0)/ativas.length:0;
+    return `<div class="trilha${l.trava?" travada":""}" style="--c:${l.cor}"><div class="tr-top"><b>${esc(l.nome)}</b><span>${l.trava?esc(l.trava):Math.round(f*100)+"%"}</span></div><div class="tr-bar"><i style="width:${Math.round(f*100)}%"></i></div><div class="tr-etapas">${l.paradas.map(p=>p[3]?`<span class="etapa off">${esc(p[0])}</span>`:`<a class="etapa${p[2]>=1?" ok":""}" href="${p[1]}">${esc(p[0])}</a>`).join("")}</div></div>`}).join("");
+}
+/* ---------- revisar ---------- */
+let filaCards=[],cardAtual=null,virado=false,filtroLinha="";
+function montarFila(){
+  const dev=cardsDevidos(filtroLinha);
+  if(S.novosHoje.d!==hoje())S.novosHoje={d:hoje(),n:0};
+  const porLinha={};cardsNovos(filtroLinha).forEach(c=>(porLinha[c[1]]=porLinha[c[1]]||[]).push(c));
+  const alternados=[];const filas=Object.values(porLinha);
+  while(filas.some(f=>f.length))filas.forEach(f=>{if(f.length)alternados.push(f.shift())});
+  const novos=alternados.slice(0,Math.max(0,NOVOS_POR_DIA-S.novosHoje.n));
+  filaCards=[...dev,...novos];
+}
+function renderRevisar(){
+  if(!filaCards.length)montarFila();
+  cardAtual=filaCards[0]||null;virado=false;
+  const box=$("#cardbox");
+  if(!cardAtual&&bloqueado(filtroLinha)){box.innerHTML=`<div class="vazio"><b>Solana ainda está bloqueada.</b><p>Libera quando 50% dos cards de Web3 estiverem fixados. Hoje: ${Math.round(fixacao("web3")*100)}%.</p></div>`;return}
+  if(!cardAtual){box.innerHTML=`<div class="vazio"><b>Revisão do dia concluída.</b><p>Volte amanhã: os intervalos são 1, 3, 7, 14, 30 e 60 dias.</p></div>`;return}
+  const st=S.cards[cardAtual[0]];
+  box.innerHTML=`<div class="card"><small>${NOMES[cardAtual[1]]} · ${st?"revisão":"novo"} · faltam ${filaCards.length}</small><p class="q">${esc(cardAtual[2])}</p><p class="a" hidden>${esc(cardAtual[3])}</p><div class="acoes"><button id="virar" class="pri">Mostrar resposta</button></div></div>`;
+  $("#virar").onclick=()=>{
+    box.querySelector(".a").hidden=false;
+    box.querySelector(".acoes").innerHTML=`<button id="errei">Errei</button><button id="acertei" class="pri">Acertei</button>`;
+    $("#errei").onclick=()=>responderCard(false);$("#acertei").onclick=()=>responderCard(true);
+  };
+}
+function responderCard(ok){
+  const id=cardAtual[0],era=S.cards[id];
+  if(!era){S.novosHoje.n++}
+  const lvl=ok?Math.min((era?.lvl??-1)+1,INTERVALOS.length-1):0;
+  S.cards[id]={lvl,due:somaDias(hoje(),ok?INTERVALOS[lvl]:1)};
+  filaCards.shift();
+  if(!ok)filaCards.push(cardAtual);
+  ganhar(ok?5:2);renderRevisar();
+}
+
+/* ---------- avaliação pelo Claude ---------- */
+async function avaliar(prompt){
+  if(!sample)throw {code:"sem_claude"};
+  const r=await sample.json(prompt,{modelTier:"default"});
+  return typeof r==="string"?JSON.parse(r):r;
+}
+function mostrarAvaliacao(alvo,r){
+  alvo.innerHTML=`<div class="aval"><div class="nota">${esc(r.nota)}<small>/10</small></div><div><p class="fb"></p><div class="cols"><div><b>Cobriu</b><ul class="ok"></ul></div><div><b>Faltou</b><ul class="falta"></ul></div></div></div></div>`;
+  alvo.querySelector(".fb").textContent=r.feedback||"";
+  const ul=(sel,arr)=>{const u=alvo.querySelector(sel);(arr||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;u.appendChild(li)})};
+  ul(".ok",r.cobertos);ul(".falta",r.faltando);
+}
+function rubricaManual(alvo,pontos,aoMarcar){
+  alvo.innerHTML=`<div class="aval"><p class="fb">${PWA?"Compare com a rubrica e marque só o que você explicou de verdade, não o que só citou:":"Correção automática indisponível agora. Marque o que sua resposta cobriu:"}</p><div class="chk">${pontos.map((p,i)=>`<label><input type="checkbox" data-i="${i}"> ${esc(p)}</label>`).join("")}</div><button class="pri" id="contar">Registrar nota</button></div>`;
+  alvo.querySelector("#contar").onclick=()=>{const n=alvo.querySelectorAll("input:checked").length;aoMarcar(Math.round(n/pontos.length*10))};
+}
+const promptRubrica=(contexto,pergunta,pontos,resposta)=>`Você é um entrevistador sênior avaliando um candidato em português. ${contexto}
+Pergunta: ${pergunta}
+Rubrica (pontos esperados):
+${pontos.map((p,i)=>`${i+1}. ${p}`).join("\n")}
+Resposta do candidato:
+"""${resposta}"""
+Avalie com rigor de entrevista real: um ponto só conta se a resposta o explica, não se apenas menciona a palavra. Responda SOMENTE com JSON no formato {"nota": inteiro de 0 a 10, "cobertos": [pontos da rubrica cobertos, curtos], "faltando": [pontos que faltaram ou estão errados, curtos], "feedback": "2 ou 3 frases diretas sobre como melhorar"}.`;
+
+/* ---------- explicar ---------- */
+function renderExplicar(){
+  const lista=$("#explista");
+  lista.innerHTML=EXPLICAR.map(e=>{const r=S.expl[e[0]];return `<button class="tema${r&&r.nota>=7?" feito":""}" data-id="${e[0]}"><b>${esc(e[2])}</b><small>${NOMES[e[1]]}${bloqueado(e[1])?" · bloqueada":""}${r?" · nota "+esc(r.nota):""}</small></button>`}).join("");
+  lista.querySelectorAll(".tema").forEach(b=>b.onclick=()=>abrirExplicar(b.dataset.id));
+}
+function abrirExplicar(id){
+  const e=EXPLICAR.find(x=>x[0]===id),r=S.expl[id]||{};
+  const p=$("#exppainel");
+  if(bloqueado(e[1])){p.innerHTML=`<h3>${esc(e[2])}</h3><p class="dica">A linha Solana libera quando 50% dos cards de Web3 estiverem fixados (acertados pelo menos duas vezes seguidas). Hoje: ${Math.round(fixacao("web3")*100)}%.</p>`;return}
+  p.innerHTML=`<h3>${esc(e[2])}</h3><p>${esc(e[3])}</p><p class="dica">Sem consultar nada. Escreva como explicaria numa entrevista.</p><div class="campo"><textarea id="exptxt" rows="9" placeholder="Sua explicação…"></textarea>${dict?'<button class="mic" id="expmic" type="button">Falar</button>':""}</div><button class="pri" id="expenviar">Corrigir com a rubrica</button><div id="expres"></div>`;
+  $("#exptxt").value=r.resp||"";
+  ligarMic("#expmic","#exptxt");
+  $("#expenviar").onclick=async()=>{
+    const txt=$("#exptxt").value.trim();if(txt.length<30){setStatus("Escreva pelo menos algumas frases antes de corrigir.");return}
+    const res=$("#expres");res.innerHTML=`<p class="dica">Corrigindo…</p>`;
+    const registrar=n=>{S.expl[id]={nota:n,resp:txt,data:hoje()};ganhar(n*3);renderExplicar()};
+    try{const a=await avaliar(promptRubrica("",e[3],e[4],txt));mostrarAvaliacao(res,a);registrar(+a.nota||0)}
+    catch(err){rubricaManual(res,e[4],n=>{registrar(n);res.innerHTML=`<p class="dica">Nota registrada: ${n}/10.</p>`})}
+  };
+}
+
+/* ---------- aplicar ---------- */
+function renderAplicar(){
+  $("#aplista").innerHTML=APLICAR.filter(a=>!bloqueado(a[1])).map(a=>`<div class="q-apl" id="q-${a[0]}"><small>${NOMES[a[1]]}</small><p>${esc(a[2])}</p><div class="opcoes">${a[3].map((o,i)=>`<button data-q="${a[0]}" data-i="${i}" class="${S.apl[a[0]]!==undefined?(i===a[4]?"certa":""):""}">${esc(o)}</button>`).join("")}</div><p class="expl" ${S.apl[a[0]]===undefined?"hidden":""}>${esc(a[5])}</p></div>`).join("");
+  $("#aplista").querySelectorAll(".opcoes button").forEach(b=>b.onclick=()=>{
+    const a=APLICAR.find(x=>x[0]===b.dataset.q),i=+b.dataset.i,ok=i===a[4],box=$("#q-"+a[0]);
+    box.querySelectorAll("button").forEach((x,j)=>{x.classList.toggle("certa",j===a[4]);x.classList.toggle("errada",j===i&&!ok)});
+    box.querySelector(".expl").hidden=false;
+    const primeira=S.apl[a[0]]===undefined;S.apl[a[0]]=ok;
+    if(primeira)ganhar(ok?10:2);else salvar();
+    renderTopo();
+  });
+}
+
+/* ---------- quadro de desenho ---------- */
+const PECAS=["Cliente","Load balancer","API","Cache","Banco","Fila","Worker","CDN","Object storage","RPC"];
+function quadro(el,estado,aoMudar){
+  estado.nos=estado.nos||[];estado.arestas=estado.arestas||[];
+  el.innerHTML=`<div class="qbar"><select id="qpeca">${PECAS.map(p=>`<option>${p}</option>`).join("")}</select><input id="qnome" placeholder="ou um nome próprio" maxlength="28"><button id="qadd" type="button">Adicionar caixa</button><button id="qligar" type="button">Ligar caixas</button><button id="qdel" type="button">Apagar selecionada</button></div><div class="fig quadro"><svg></svg></div><p class="dica" id="qdica">Arraste as caixas. Em "Ligar caixas", clique na origem e depois no destino.</p>`;
+  const svg=el.querySelector("svg");let sel=null,ligando=false,origem=null,arrasto=null;
+  const W=()=>svg.clientWidth,H=()=>svg.clientHeight;
+  function draw(){
+    const w=W(),h=H();
+    let o=`<defs><marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>`;
+    const pos=n=>({x:n.x*w,y:n.y*h});
+    estado.arestas.forEach(([a,b])=>{const A=estado.nos.find(n=>n.id===a),B=estado.nos.find(n=>n.id===b);if(!A||!B)return;const p=pos(A),q=pos(B),dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1,k=Math.min(.9,Math.max(0,1-58/L));
+      o+=`<line x1="${p.x}" y1="${p.y}" x2="${p.x+dx*k}" y2="${p.y+dy*k}" stroke="var(--ink)" stroke-width="2" marker-end="url(#seta)"/>`});
+    estado.nos.forEach(n=>{const p=pos(n),tw=Math.max(80,n.nome.length*8+24);
+      o+=`<g class="no${n.id===sel?" sel":""}${n.id===origem?" orig":""}" data-id="${n.id}"><rect x="${p.x-tw/2}" y="${p.y-20}" width="${tw}" height="40" rx="6"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle">${esc(n.nome)}</text></g>`});
+    if(!estado.nos.length)o+=`<text x="${w/2}" y="${h/2}" text-anchor="middle" class="vazioq">Quadro vazio: adicione a primeira caixa</text>`;
+    svg.innerHTML=o;
+  }
+  const ro=new ResizeObserver(draw);ro.observe(svg);
+  el.querySelector("#qadd").onclick=()=>{const nome=(el.querySelector("#qnome").value.trim()||el.querySelector("#qpeca").value).slice(0,28);const i=estado.nos.length;estado.nos.push({id:"n"+Date.now(),nome,x:.15+(i%4)*.23,y:.2+Math.floor(i/4)%4*.22});el.querySelector("#qnome").value="";draw();aoMudar()};
+  el.querySelector("#qligar").onclick=e=>{ligando=!ligando;origem=null;e.target.classList.toggle("ativo",ligando);draw()};
+  el.querySelector("#qdel").onclick=()=>{if(!sel)return;estado.nos=estado.nos.filter(n=>n.id!==sel);estado.arestas=estado.arestas.filter(a=>a[0]!==sel&&a[1]!==sel);sel=null;draw();aoMudar()};
+  svg.addEventListener("pointerdown",ev=>{const g=ev.target.closest(".no");if(!g)return;const id=g.dataset.id;
+    if(ligando){if(!origem){origem=id}else if(origem!==id){estado.arestas.push([origem,id]);origem=null;aoMudar()}draw();return}
+    sel=id;arrasto=id;svg.setPointerCapture(ev.pointerId);draw()});
+  svg.addEventListener("pointermove",ev=>{if(!arrasto)return;const r=svg.getBoundingClientRect(),n=estado.nos.find(x=>x.id===arrasto);n.x=Math.min(.95,Math.max(.05,(ev.clientX-r.left)/r.width));n.y=Math.min(.92,Math.max(.08,(ev.clientY-r.top)/r.height));draw()});
+  svg.addEventListener("pointerup",()=>{if(arrasto){arrasto=null;aoMudar()}});
+  draw();
+}
+const descreverQuadro=d=>!d||!(d.nos||[]).length?"(nenhum diagrama)":"Caixas: "+d.nos.map(n=>n.nome).join(", ")+"\nSetas: "+(d.arestas||[]).map(([a,b])=>`${d.nos.find(n=>n.id===a)?.nome} -> ${d.nos.find(n=>n.id===b)?.nome}`).join("; ");
+
+/* ---------- system design ---------- */
+let sdAtual="url",sdPasso=0,modoDicas=true;
+function renderDesign(){
+  $("#sdlista").innerHTML=SD.map(p=>{const r=S.sd[p.id]||{};return `<button class="tema${p.id===sdAtual?" atual":""}${(r.nota??0)>=7?" feito":""}" data-id="${p.id}"><b>${esc(p.nome)}</b><small>${esc(p.nivel)}${r.nota!=null?" · nota "+esc(r.nota):""}</small></button>`}).join("")+`<p class="dica">Próximos: rate limiter, chat, notificações, RAG, gateway de LLM, depósitos de exchange.</p>`;
+  $("#sdlista").querySelectorAll(".tema").forEach(b=>b.onclick=()=>{sdAtual=b.dataset.id;sdPasso=0;renderDesign()});
+  const p=SD.find(x=>x.id===sdAtual),r=S.sd[sdAtual]=S.sd[sdAtual]||{resp:{},quadro:{}};
+  const passo=p.passos[sdPasso];
+  $("#sdpainel").innerHTML=`<h3>${esc(p.nome)}</h3><p>${esc(p.enunciado)}</p>
+  <ol class="passos">${p.passos.map((x,i)=>`<li class="${i===sdPasso?"atual":""}${(r.resp[i]||"").trim().length>20?" ok":""}"><button data-i="${i}">${esc(x[0])}</button></li>`).join("")}</ol>
+  <div class="passo"><h4>${sdPasso+1}. ${esc(passo[0])}</h4><p>${esc(passo[1])}</p>
+  <label class="tog"><input type="checkbox" id="dicas" ${modoDicas?"checked":""}> Mostrar dicas</label>
+  ${modoDicas?`<ul class="dicas">${passo[3].map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`:""}
+  ${sdPasso===4?`<div id="quadro"></div>`:""}
+  <textarea id="sdtxt" rows="7" placeholder="Sua resposta para este passo…"></textarea>
+  <div class="acoes"><button id="sdant" ${sdPasso===0?"disabled":""}>Passo anterior</button><button class="pri" id="sdprox">${sdPasso<p.passos.length-1?"Próximo passo":"Corrigir o design inteiro"}</button></div></div><div id="sdres"></div>`;
+  $("#sdtxt").value=r.resp[sdPasso]||"";
+  $("#sdtxt").oninput=e=>{r.resp[sdPasso]=e.target.value;salvar()};
+  if(sdPasso===4)quadro($("#quadro"),r.quadro,salvar);
+  $("#dicas").onchange=e=>{modoDicas=e.target.checked;renderDesign()};
+  $("#sdpainel").querySelectorAll(".passos button").forEach(b=>b.onclick=()=>{sdPasso=+b.dataset.i;renderDesign()});
+  $("#sdant").onclick=()=>{sdPasso--;renderDesign()};
+  $("#sdprox").onclick=async()=>{
+    if((r.resp[sdPasso]||"").trim().length>20&&!r["xp"+sdPasso]){r["xp"+sdPasso]=1;ganhar(10)}
+    if(sdPasso<p.passos.length-1){sdPasso++;renderDesign();return}
+    const res=$("#sdres");res.innerHTML=`<p class="dica">Corrigindo o design…</p>`;
+    const resposta=p.passos.map((x,i)=>`## ${x[0]}\n${r.resp[i]||"(vazio)"}`).join("\n\n")+"\n\n## Diagrama\n"+descreverQuadro(r.quadro);
+    const pontos=p.passos.flatMap(x=>x[2].map(t=>`${x[0]}: ${t}`));
+    const registrar=n=>{r.nota=n;r.data=hoje();ganhar(n*5);renderDesign()};
+    try{const a=await avaliar(promptRubrica(`Isto é uma entrevista de system design${modoDicas?" feita com dicas visíveis (seja um pouco mais rigoroso)":""}.`,p.enunciado,pontos,resposta));registrar(+a.nota||0);mostrarAvaliacao($("#sdres"),a)}
+    catch(err){rubricaManual(res,pontos,n=>{registrar(n)})}
+  };
+}
+
+/* ---------- simular ---------- */
+let simTimer=null,simFim=0,simEstado=null;
+function renderSimular(){
+  const box=$("#simbox");
+  if(!simEstado){
+    box.innerHTML=`<p>Entrevista cronometrada, sem dicas. Você responde por escrito ou falando, desenha no quadro, pede uma pergunta de pressão e recebe nota por critério.</p>
+    <div class="opcoes">${SD.map(p=>`<button data-id="${p.id}">${esc(p.nome)}</button>`).join("")}</div>
+    <h4>Histórico</h4>${S.sim.length?`<ul class="hist">${S.sim.slice(-8).reverse().map(x=>`<li>${esc(x.data)} · ${esc(x.nome)} · <b>${esc(x.nota)}/10</b></li>`).join("")}</ul>`:`<p class="dica">Nenhuma simulação ainda. Faça o passo a passo guiado antes.</p>`}`;
+    box.querySelectorAll(".opcoes button").forEach(b=>b.onclick=()=>{const p=SD.find(x=>x.id===b.dataset.id);simEstado={id:p.id,nome:p.nome,txt:"",quadro:{},pressao:[]};simFim=Date.now()+45*60000;renderSimular()});
+    return;
+  }
+  const p=SD.find(x=>x.id===simEstado.id);
+  box.innerHTML=`<div class="simtopo"><h3>${esc(p.nome)}</h3><span class="relogio" id="relogio">45:00</span></div><p>${esc(p.enunciado)}</p>
+  <div id="simquadro"></div>
+  <div class="campo"><textarea id="simtxt" rows="10" placeholder="Requisitos, estimativas, API, dados, arquitetura, aprofundamento, trade-offs…"></textarea>${dict?'<button class="mic" id="simmic" type="button">Falar</button>':""}</div>
+  <div id="pressao"></div>
+  <div class="acoes"><button id="simdesistir">Encerrar sem nota</button><button id="simpressao">Pergunta de pressão</button><button class="pri" id="simfim">Terminar e corrigir</button></div><div id="simres"></div>`;
+  $("#simtxt").value=simEstado.txt;$("#simtxt").oninput=e=>simEstado.txt=e.target.value;
+  quadro($("#simquadro"),simEstado.quadro,()=>{});
+  ligarMic("#simmic","#simtxt");
+  const desenharPressao=()=>{const d=$("#pressao");d.innerHTML="";simEstado.pressao.forEach(q=>{const el=document.createElement("p");el.className="pressao";el.textContent=q;d.appendChild(el)})};
+  desenharPressao();
+  clearInterval(simTimer);
+  const tick=()=>{const ms=Math.max(0,simFim-Date.now()),m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);const r=$("#relogio");if(r){r.textContent=`${m}:${String(s).padStart(2,"0")}`;r.classList.toggle("fim",ms<5*60000)}};
+  tick();simTimer=setInterval(tick,1000);
+  $("#simdesistir").onclick=()=>{clearInterval(simTimer);simEstado=null;renderSimular()};
+  $("#simpressao").onclick=async()=>{
+    if(!sample){const banco=(PRESSAO[p.id]||[]).filter(q=>!simEstado.pressao.includes(q));if(!banco.length){setStatus("Acabaram as perguntas de pressão deste problema.");return}simEstado.pressao.push(banco[Math.floor(Math.random()*banco.length)]);desenharPressao();return}
+    try{const r=await sample(`Você é o entrevistador de uma entrevista de system design sobre: ${p.enunciado}\nResposta parcial do candidato:\n"""${simEstado.txt}\n${descreverQuadro(simEstado.quadro)}"""\nFaça UMA pergunta de acompanhamento difícil e específica (mudança de escala, falha de componente, requisito novo ou um ponto fraco da resposta). Só a pergunta, em português, até 40 palavras.`,{modelTier:"quick"});
+      simEstado.pressao.push(r.text.trim());desenharPressao()}catch(e){setStatus("Não consegui gerar a pergunta agora.")}
+  };
+  $("#simfim").onclick=async()=>{
+    clearInterval(simTimer);
+    const usados=Math.round((45*60000-Math.max(0,simFim-Date.now()))/60000);
+    const res=$("#simres");res.innerHTML=`<p class="dica">Corrigindo…</p>`;
+    const pontos=["Requisitos claros e escopo","Estimativas numéricas","API e modelo de dados","Arquitetura coerente com o diagrama","Aprofundamento no ponto difícil do problema","Trade-offs e falhas","Respostas às perguntas de pressão","Comunicação organizada"];
+    const fechar=n=>{S.sim.push({data:hoje(),id:p.id,nome:p.nome,nota:n,min:usados});ganhar(n*10);simEstado=null};
+    try{const a=await avaliar(promptRubrica(`Simulação cronometrada SEM dicas, ${usados} minutos usados de 45. Perguntas de pressão feitas: ${simEstado.pressao.join(" | ")||"nenhuma"}. Seja exigente como numa entrevista sênior.`,p.enunciado,pontos,simEstado.txt+"\n\nDiagrama:\n"+descreverQuadro(simEstado.quadro)));const n=+a.nota||0;fechar(n);mostrarAvaliacao(res,a)}
+    catch(err){rubricaManual(res,pontos,n=>{fechar(n);renderSimular()})}
+  };
+}
+
+/* ---------- código ---------- */
+const CMDS=[["Abrir o desafio do dia no editor","trilha hoje --abrir"],["Rodar os testes a cada arquivo salvo","trilha watch"],["Conferir fmt, clippy e testes","trilha check"],["Fechar o dia: commit e push","trilha done --push"]];
+let exAtual="c1";
+function renderCodigo(){
+  const d=S.codigo.dia,atual=CURR[d-1];
+  $("#coddia").innerHTML=atual?`<small>Dia ${String(d).padStart(3,"0")} de 120 · ${esc(atual[0])}</small><h3>${esc(atual[1])}</h3><p>Conceitos: ${esc(atual[2])}</p>`:`<h3>Os 120 dias estão feitos.</h3>`;
+  $("#codcmds").innerHTML=CMDS.map(([t,c],i)=>`<li><span>${esc(t)}</span><code>${esc(c)}</code><button type="button" data-i="${i}">Copiar</button></li>`).join("");
+  $("#codcmds").querySelectorAll("button").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(CMDS[+b.dataset.i][1]);b.textContent="Copiado"}catch(e){b.textContent="Selecione e copie"}setTimeout(()=>b.textContent="Copiar",1500)});
+  $("#codfeito").textContent=atual?`Concluí o dia ${String(d).padStart(3,"0")} no terminal`:"Desafio concluído";
+  $("#codfeito").disabled=!atual;
+  $("#codfeito").onclick=()=>{if(!S.codigo.feitos.includes(d))S.codigo.feitos.push(d);S.codigo.dia=Math.min(121,d+1);ganhar(50);renderCodigo()};
+  $("#codlista").innerHTML=CURR.map((c,i)=>`<li class="${i+1<d?"ok":i+1===d?"atual":""}"><b>${String(i+1).padStart(3,"0")}</b> ${esc(c[1])}</li>`).join("");
+  $("#exlista").innerHTML=EXERCICIOS.map(x=>`<button class="tema${x[0]===exAtual?" atual":""}${(S.codigo.resp[x[0]]?.nota??0)>=7?" feito":""}" data-id="${x[0]}"><b>${esc(x[1])}</b>${S.codigo.resp[x[0]]?.nota!=null?`<small>nota ${esc(S.codigo.resp[x[0]].nota)}</small>`:""}</button>`).join("");
+  $("#exlista").querySelectorAll(".tema").forEach(b=>b.onclick=()=>{exAtual=b.dataset.id;renderCodigo()});
+  const ex=EXERCICIOS.find(x=>x[0]===exAtual),r=S.codigo.resp[exAtual]||{};
+  $("#expainel").innerHTML=`<h4>${esc(ex[1])}</h4><p>${esc(ex[2])}</p><textarea id="excod" class="codigo" rows="14" spellcheck="false"></textarea><div class="acoes"><button id="exreset" type="button">Voltar ao esqueleto</button><button class="pri" id="exenviar">Revisar com o Claude</button></div><div id="exres"></div>`;
+  const ta=$("#excod");ta.value=r.cod||ex[3];
+  ta.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();const a=ta.selectionStart;ta.value=ta.value.slice(0,a)+"    "+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=a+4}};
+  ta.oninput=()=>{S.codigo.resp[exAtual]={...(S.codigo.resp[exAtual]||{}),cod:ta.value};salvar()};
+  $("#exreset").onclick=()=>{ta.value=ex[3];ta.oninput()};
+  $("#exenviar").onclick=async()=>{
+    const res=$("#exres");if(!sample){res.innerHTML=`<p class="dica">A revisão precisa do Claude, que não está disponível nesta visualização. Rode no terminal com cargo.</p>`;return}
+    res.innerHTML=`<p class="dica">Revisando…</p>`;
+    try{const a=await avaliar(`Você é um revisor de código Rust rigoroso, como num code review de entrevista. Exercício: ${ex[2]}
+Código do aluno:
+"""${ta.value}"""
+Primeiro decida se compila no Rust estável (edição 2021): se não, aponte cada erro com o código E0xxx provável e a linha. Depois aponte bugs de lógica, casos de borda (vazio, overflow, unicode) e o que não é idiomático. Não reescreva a solução inteira. Responda SOMENTE JSON: {"nota": inteiro 0 a 10, "cobertos": ["o que está certo, curto"], "faltando": ["erros de compilação, bugs e melhorias, curtos"], "feedback": "2 ou 3 frases; diga se compila"}`);
+      S.codigo.resp[exAtual]={cod:ta.value,nota:+a.nota||0};ganhar((+a.nota||0)*3);mostrarAvaliacao(res,a);
+      $("#exlista").querySelector(`[data-id="${exAtual}"]`)?.classList.toggle("feito",(+a.nota||0)>=7)}
+    catch(e){res.innerHTML=`<p class="dica">Não consegui revisar agora. Tente de novo em instantes.</p>`}
+  };
+}
+
+/* ---------- ditado ---------- */
+function ligarMic(btnSel,txtSel){
+  const b=$(btnSel);if(!b||!dict)return;let base="";
+  b.onclick=()=>{
+    if(b.classList.contains("ativo")){dict.stop().catch(()=>{});return}
+    const t=$(txtSel);base=t.value?t.value+" ":"";
+    dict.start().catch(e=>{if(e&&e.code==="not_granted"){b.remove()}});
+    dict.onPartial(({text})=>{t.value=base+text});
+    dict.onFinal(({text})=>{base+=text+" ";t.value=base;t.dispatchEvent(new Event("input"))});
+    dict.onState(({state})=>b.classList.toggle("ativo",state==="listening"));
+  };
+}
+
+/* ---------- rotas ---------- */
+const VIEWS=["mapa","codigo","revisar","explicar","aplicar","design","simular"];
+function rota(){
+  let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"mapa";
+  if(PWA&&v==="codigo")v="mapa";
+  const grupo={explicar:"explicar",aplicar:"explicar",design:"design",simular:"design"}[v]||v;
+  VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("atual",a.getAttribute("href")==="#"+grupo));
+  document.querySelectorAll(".seg a").forEach(a=>a.classList.toggle("atual",a.getAttribute("href")==="#"+v));
+  window.scrollTo(0,0);
+  if(v!=="simular")clearInterval(simTimer);
+  ({mapa:renderTopo,codigo:renderCodigo,revisar:()=>{filaCards=[];renderRevisar()},explicar:renderExplicar,aplicar:renderAplicar,design:renderDesign,simular:renderSimular})[v]();
+}
+window.addEventListener("hashchange",rota);
+$("#filtro").onchange=e=>{filtroLinha=e.target.value;filaCards=[];renderRevisar()};
+
+/* ---------- PWA: backup e offline ---------- */
+if(PWA){
+  document.querySelector('nav a[href="#codigo"]')?.remove();
+  const f=$("footer");
+  f.insertAdjacentHTML("afterbegin",`<details class="backup"><summary>Backup do progresso</summary><p class="dica">O progresso fica salvo neste aparelho. Para levar para outro, copie o código aqui e cole no outro aparelho.</p><div class="acoes"><button type="button" id="bkcopiar">Copiar meu progresso</button></div><textarea id="bktxt" rows="3" placeholder="Cole aqui um backup para restaurar"></textarea><div class="acoes"><button type="button" id="bkrestaurar">Restaurar backup</button></div></details>`);
+  $("#bkcopiar").onclick=async e=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);e.target.textContent="Copiado"}catch(err){$("#bktxt").value=t;e.target.textContent="Selecione o texto abaixo"}};
+  $("#bkrestaurar").onclick=()=>{try{const d=JSON.parse($("#bktxt").value);if(typeof d.xp!=="number")throw 0;S=Object.assign(S,d);salvar();rota();setStatus("Backup restaurado.")}catch(err){setStatus("Esse texto não é um backup válido.")}};
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+/* ---------- início ---------- */
+try{const l=localStorage.getItem("trilha-estado");if(l)S=Object.assign(S,JSON.parse(l))}catch(e){}
+S.codigo=Object.assign({dia:1,feitos:[],resp:{}},S.codigo||{});
+rota();
+(async()=>{
+  const c=window.claude;if(!c||!c.use){setStatus(PWA?"Progresso salvo neste aparelho. Funciona offline.":"Progresso salvo só neste navegador.");return}
+  [sample,dict]=await Promise.all([c.use("sample").catch(()=>null),c.use("dictation").catch(()=>null)]);
+  db=await c.use("db").catch(()=>null);
+  if(db){
+    const t=setTimeout(()=>setStatus("Ainda carregando seu progresso salvo…"),10000);
+    try{const snap=await db.doc(DOC).get();clearTimeout(t);
+      if(snap.exists){const d=snap.data();if((d.xp??0)>=S.xp)S=Object.assign(S,JSON.parse(JSON.stringify(d)))}
+      S.codigo=Object.assign({dia:1,feitos:[],resp:{}},S.codigo||{});
+      setStatus("Progresso sincronizado.")}
+    catch(e){clearTimeout(t);setStatus("Progresso salvo só neste navegador.")}
+  }else setStatus("Progresso salvo só neste navegador.");
+  rota();
+})();
+}
+
+</script>
+</body>
+</html>
