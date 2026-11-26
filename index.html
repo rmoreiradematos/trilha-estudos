@@ -143,6 +143,8 @@ textarea.codigo{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;tab-s
 .curr{columns:2 280px;column-gap:28px;padding:0;list-style:none;font-size:14px;margin:0}
 .curr li{break-inside:avoid;padding:4px 0;color:var(--mute)}.curr li b{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:6px}
 .curr li.ok{color:var(--ink)}.curr li.ok b{color:var(--good)}.curr li.atual{color:var(--ink);font-weight:700}.curr li.atual b{color:var(--c-rust)}
+.nochat{grid-column:1/-1;background:var(--soft);border-radius:12px;padding:14px 16px}.nochat textarea{margin-top:8px;font-size:13px}
+.aval:has(.nochat){grid-template-columns:minmax(0,1fr)}
 .backup{max-width:680px;margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}.backup summary{cursor:pointer;font-weight:600}.backup textarea{margin-top:8px}
 #status{font-size:13px;color:var(--mute);margin:0;text-align:center}
 footer{padding:8px 16px 24px}
@@ -506,7 +508,9 @@ function responderCard(ok){
 }
 
 /* ---------- avaliação pelo Claude ---------- */
+let ultimoPrompt="";
 async function avaliar(prompt){
+  ultimoPrompt=prompt;
   if(!sample)throw {code:"sem_claude"};
   const r=await sample.json(prompt,{modelTier:"default"});
   return typeof r==="string"?JSON.parse(r):r;
@@ -518,7 +522,9 @@ function mostrarAvaliacao(alvo,r){
   ul(".ok",r.cobertos);ul(".falta",r.faltando);
 }
 function rubricaManual(alvo,pontos,aoMarcar){
-  alvo.innerHTML=`<div class="aval"><p class="fb">${PWA?"Compare com a rubrica e marque só o que você explicou de verdade, não o que só citou:":"Correção automática indisponível agora. Marque o que sua resposta cobriu:"}</p><div class="chk">${pontos.map((p,i)=>`<label><input type="checkbox" data-i="${i}"> ${esc(p)}</label>`).join("")}</div><button class="pri" id="contar">Registrar nota</button></div>`;
+  const paraChat=ultimoPrompt.replace(/Responda SOMENTE (com )?JSON[\s\S]*$/,"Responda em português: nota de 0 a 10, o que cobri, o que faltou ou está errado, e como melhorar em 2 ou 3 frases.");
+  alvo.innerHTML=`<div class="aval">${PWA?`<div class="nochat"><b>Corrigir com o Claude</b><p class="dica">Copia a pergunta, a rubrica e a sua resposta. Cole numa conversa nova no app do Claude e use a nota que ele der.</p><div class="acoes"><button type="button" class="pri" id="copiarclaude">Copiar para o Claude</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a></div></div>`:""}<p class="fb">${PWA?"Ou compare você mesmo com a rubrica e marque só o que explicou de verdade:":"Correção automática indisponível agora. Marque o que sua resposta cobriu:"}</p><div class="chk">${pontos.map((p,i)=>`<label><input type="checkbox" data-i="${i}"> ${esc(p)}</label>`).join("")}</div><button class="pri" id="contar">Registrar nota</button></div>`;
+  alvo.querySelector("#copiarclaude")?.addEventListener("click",async e=>{try{await navigator.clipboard.writeText(paraChat);e.target.textContent="Copiado. Agora abra o Claude"}catch(err){const t=document.createElement("textarea");t.value=paraChat;t.rows=6;e.target.closest(".nochat").appendChild(t);e.target.textContent="Selecione o texto abaixo e copie"}});
   alvo.querySelector("#contar").onclick=()=>{const n=alvo.querySelectorAll("input:checked").length;aoMarcar(Math.round(n/pontos.length*10))};
 }
 const promptRubrica=(contexto,pergunta,pontos,resposta)=>`Você é um entrevistador sênior avaliando um candidato em português. ${contexto}
