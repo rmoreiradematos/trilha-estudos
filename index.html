@@ -28,7 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta
 a{color:inherit}
 .wrap{max-width:960px;margin:0 auto}
 .band{padding:24px max(4vw,16px,env(safe-area-inset-left)) 32px}
-.appbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.appbar{position:sticky;top:0;z-index:10;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:max(env(safe-area-inset-top),0px)}
 .appbar .wrap{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px)}
 .marca{font-weight:800;font-size:20px;letter-spacing:-.02em;margin-right:auto;display:flex;align-items:center;gap:8px}
 .marca i{width:22px;height:22px;border-radius:7px;background:var(--acc);display:inline-block}
@@ -146,6 +146,25 @@ textarea.codigo{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;tab-s
 .nochat{grid-column:1/-1;background:var(--soft);border-radius:12px;padding:14px 16px}.nochat textarea{margin-top:8px;font-size:13px}
 .aval:has(.nochat){grid-template-columns:minmax(0,1fr)}
 .backup{max-width:680px;margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}.backup summary{cursor:pointer;font-weight:600}.backup textarea{margin-top:8px}
+.dchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x proximity}
+.dchip{flex:none;display:grid;justify-items:start;text-align:left;min-width:190px;max-width:240px;border-radius:14px;padding:10px 14px;scroll-snap-align:start}
+.dchip b{font-size:14px;line-height:1.3}.dchip small{font-size:12px}
+.dchip.atual{border-color:var(--c-ai);box-shadow:0 0 0 1px var(--c-ai)}
+#posrev{margin-bottom:14px}
+.aulas{list-style:none;padding:0;margin:0;display:grid;gap:4px;max-height:70vh;overflow-y:auto}
+.aulas .uni{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 2px;text-transform:none}
+.aula{width:100%;justify-content:flex-start;text-align:left;font-weight:500;font-size:14px;min-height:40px;padding:8px 10px;border-radius:10px;gap:10px}
+.aula.atual{border-color:var(--c-ai)}
+.bola{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--line)}
+.aula.ok .bola{background:var(--good);border-color:var(--good)}.aula.rev .bola{background:var(--c-web3);border-color:var(--c-web3)}
+.q-pos{font-weight:700;font-size:17px;margin:12px 0}
+details summary{cursor:pointer;font-weight:600;margin:10px 0}
+@media (display-mode: standalone){
+  .appbar{padding-top:max(env(safe-area-inset-top),44px);background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+  html{scroll-padding-top:calc(72px + env(safe-area-inset-top))}
+}
+.dsa-hoje{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;border-top:4px solid var(--c-fde)}
+.hoje{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 #status{font-size:13px;color:var(--mute);margin:0;text-align:center}
 footer{padding:8px 16px 24px}
 @media(max-width:720px){
@@ -165,7 +184,7 @@ footer{padding:8px 16px 24px}
 <body>
 <header class="appbar"><div class="wrap">
   <span class="marca"><i></i>Trilha</span>
-  <nav class="abas"><a href="#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></a><a href="#revisar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="13" height="15" rx="2"/><path d="M8 3h11a1 1 0 0 1 1 1v13"/></svg><span>Revisar</span></a><a href="#explicar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/></svg><span>Praticar</span></a><a href="#design"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v3a2 2 0 0 0 2 2H14"/></svg><span>Design</span></a><a href="#codigo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/></svg><span>Código</span></a></nav>
+  <nav class="abas"><a href="#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></a><a href="#pos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/></svg><span>Pós IA</span></a><a href="#revisar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="13" height="15" rx="2"/><path d="M8 3h11a1 1 0 0 1 1 1v13"/></svg><span>Revisar</span></a><a href="#explicar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/></svg><span>Praticar</span></a><a href="#design"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v3a2 2 0 0 0 2 2H14"/></svg><span>Design</span></a><a href="#codigo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/></svg><span>Código</span></a></nav>
   <span class="pill" title="Dias seguidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="var(--c-rust)"/></svg><b id="streak">0</b></span>
   <span class="pill" title="XP total"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="var(--c-web3)"/></svg><b id="xp">0</b><span class="rot">XP</span></span>
 </div></header>
@@ -178,7 +197,20 @@ footer{padding:8px 16px 24px}
   <div class="titulo-sec"><h2>Suas trilhas</h2><small>Solana libera com 50% de Web3</small></div>
   <div class="trilhas" id="trilhas"></div>
 </div></section>
+<section id="v-pos" class="band" hidden><div class="wrap">
+  <h2>Pós em IA Aplicada</h2><p class="dica">Método: ler a aula no material autoral → responder o checkpoint sem consultar → corrigir → marcar como estudada. Cada aula volta para revisão em intervalos crescentes. As disciplinas estão ordenadas pela relevância para vagas de AI Full Stack e FDE.</p>
+  <div class="dchips" id="posdiscs"></div>
+  <div id="posrev"></div>
+  <div class="dois"><ul class="aulas" id="poslista"></ul><div id="posaula"></div></div>
+</div></section>
+<section id="v-dsa" class="band" hidden><div class="wrap">
+  <div class="seg"><a href="#codigo">120 dias</a><a href="#dsa">DSA</a></div>
+  <h2>DSA para entrevistas</h2><p class="dica">Um problema novo por dia, mais as revisões. Você resolve em Rust no terminal; aqui fica o enunciado, a dica e o registro de como foi. Os problemas voltam em intervalos crescentes, como os cards.</p>
+  <div id="dsatopo"></div>
+  <div class="dois"><ul class="aulas" id="dsalista"></ul><div id="dsaprob"></div></div>
+</div></section>
 <section id="v-codigo" class="band" hidden><div class="wrap">
+  <div class="seg"><a href="#codigo">120 dias</a><a href="#dsa">DSA</a></div>
   <h2>Código</h2>
   <p>O código de verdade você escreve no seu editor e roda no seu terminal, com o Rust da sua máquina. Este painel não compila Rust: ele mostra o desafio do dia e acompanha o progresso. Quem conduz no terminal é a CLI <code>trilha</code>, dentro do repo <code>learning-rust</code>.</p>
   <div class="como"><div><b>1. No terminal</b><code>trilha hoje --abrir</code> abre a pasta do dia no Zed ou VS Code.</div><div><b>2. No editor</b>Você implementa as funções até os testes passarem; <code>trilha watch</code> roda os testes a cada salvamento.</div><div><b>3. Fechar o dia</b><code>trilha done --push</code> valida, commita e sobe. Depois marque aqui embaixo.</div></div>
@@ -380,6 +412,8 @@ const EXERCICIOS=[
 ["c5","Parser de comandos","Crie enum Comando { Add(String), Done(usize), List } e fn parse(s: &str) -> Result<Comando, String> para entradas como \"add comprar pão\", \"done 3\" e \"list\".","enum Comando {\n    Add(String),\n    Done(usize),\n    List,\n}\n\nfn parse(s: &str) -> Result<Comando, String> {\n    todo!()\n}"],
 ["c6","Soma em 4 threads","Some um Vec<u64> grande dividindo o trabalho em 4 threads e juntando o total no fim.","use std::thread;\n\nfn soma_paralela(v: Vec<u64>) -> u64 {\n    todo!()\n}"]
 ];
+const POS=[];
+const DSA=[{"id":"p01_two_sum","topico":"Arrays e hashing","titulo":"Two Sum","enunciado":"Dado um slice de inteiros e um alvo, devolva os índices (i, j), com i < j, de dois números que somam o alvo. Se não existir, None.","exemplo":"two_sum(&[2, 7, 11, 15], 9) == Some((0, 1))","dica":"Para cada número, o complemento é alvo - x. Guarde num HashMap os números já vistos e seus índices.","complexidade":"O(n) tempo, O(n) espaço"},{"id":"p02_contains_duplicate","topico":"Arrays e hashing","titulo":"Contains Duplicate","enunciado":"Devolva true se algum valor aparece pelo menos duas vezes.","exemplo":"contains_duplicate(&[1, 2, 3, 1]) == true","dica":"HashSet::insert devolve false quando o valor já estava lá.","complexidade":"O(n) tempo, O(n) espaço"},{"id":"p03_valid_anagram","topico":"Arrays e hashing","titulo":"Valid Anagram","enunciado":"Devolva true se t é um anagrama de s (mesmas letras, mesmas quantidades). Considere só letras minúsculas a-z.","exemplo":"is_anagram(\"anagram\", \"nagaram\") == true","dica":"Conte as letras num array [i32; 26]: soma para s, subtrai para t. Tudo zero no fim = anagrama.","complexidade":"O(n) tempo, O(1) espaço"},{"id":"p04_group_anagrams","topico":"Arrays e hashing","titulo":"Group Anagrams","enunciado":"Agrupe as palavras que são anagramas entre si. Cada grupo ordenado, e a lista de grupos ordenada (para o teste ser determinístico).","exemplo":"group_anagrams(&[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]) == [[\"ate\",\"eat\",\"tea\"],[\"bat\"],[\"nat\",\"tan\"]]","dica":"A chave do HashMap pode ser a palavra com as letras ordenadas.","complexidade":"O(n · k log k), k = tamanho da palavra"},{"id":"p05_top_k_frequent","topico":"Arrays e hashing","titulo":"Top K Frequent Elements","enunciado":"Devolva os k elementos mais frequentes, em ordem crescente de valor (para o teste). Suponha resposta única.","exemplo":"top_k_frequent(&[1,1,1,2,2,3], 2) == [1, 2]","dica":"Conte com HashMap. Depois bucket sort por frequência (índice = frequência) ou ordene os pares.","complexidade":"O(n) com bucket sort; O(n log n) ordenando"},{"id":"p06_product_except_self","topico":"Arrays e hashing","titulo":"Product of Array Except Self","enunciado":"Para cada posição i, devolva o produto de todos os elementos menos nums[i], sem usar divisão.","exemplo":"product_except_self(&[1,2,3,4]) == [24, 12, 8, 6]","dica":"Faça uma passada da esquerda guardando o prefixo e outra da direita multiplicando pelo sufixo.","complexidade":"O(n) tempo, O(1) extra além da saída"},{"id":"p07_longest_consecutive","topico":"Arrays e hashing","titulo":"Longest Consecutive Sequence","enunciado":"Devolva o tamanho da maior sequência de inteiros consecutivos (em qualquer ordem no array). Tente O(n).","exemplo":"longest_consecutive(&[100, 4, 200, 1, 3, 2]) == 4","dica":"Coloque tudo num HashSet. Só comece a contar a partir de x quando x - 1 não estiver no set.","complexidade":"O(n) tempo, O(n) espaço"},{"id":"p08_valid_palindrome","topico":"Dois ponteiros","titulo":"Valid Palindrome","enunciado":"Devolva true se a frase é palíndromo considerando só letras e dígitos ASCII, ignorando maiúsculas.","exemplo":"is_palindrome(\"A man, a plan, a canal: Panama\") == true","dica":"Dois índices, um em cada ponta, pulando o que não é alfanumérico. Compare com to_ascii_lowercase.","complexidade":"O(n) tempo, O(1) espaço"},{"id":"p09_three_sum","topico":"Dois ponteiros","titulo":"3Sum","enunciado":"Devolva todos os trios únicos que somam zero, cada trio ordenado e a lista ordenada.","exemplo":"three_sum(&[-1,0,1,2,-1,-4]) == [[-1,-1,2],[-1,0,1]]","dica":"Ordene. Fixe i e use dois ponteiros no resto. Pule repetidos para não duplicar trios.","complexidade":"O(n²) tempo"},{"id":"p10_container_most_water","topico":"Dois ponteiros","titulo":"Container With Most Water","enunciado":"height[i] é a altura de uma linha vertical. Escolha duas linhas que, com o eixo x, formem o recipiente de maior área.","exemplo":"max_area(&[1,8,6,2,5,4,8,3,7]) == 49","dica":"Comece nas pontas e mova sempre o ponteiro da linha mais baixa: é a única chance de melhorar.","complexidade":"O(n) tempo"},{"id":"p11_best_time_stock","topico":"Janela deslizante","titulo":"Best Time to Buy and Sell Stock","enunciado":"prices[i] é o preço no dia i. Compre um dia e venda depois. Devolva o maior lucro (0 se não houver).","exemplo":"max_profit(&[7,1,5,3,6,4]) == 5","dica":"Guarde o menor preço visto até agora; em cada dia, o lucro possível é preço - mínimo.","complexidade":"O(n) tempo, O(1) espaço"},{"id":"p12_longest_substring","topico":"Janela deslizante","titulo":"Longest Substring Without Repeating Characters","enunciado":"Devolva o tamanho da maior substring sem caracteres repetidos (ASCII).","exemplo":"length_of_longest_substring(\"abcabcbb\") == 3","dica":"Janela [ini, i]. Guarde a última posição de cada byte; ao repetir, mova ini para depois da repetição.","complexidade":"O(n) tempo"},{"id":"p13_char_replacement","topico":"Janela deslizante","titulo":"Longest Repeating Character Replacement","enunciado":"Você pode trocar até k letras (A-Z). Devolva o tamanho da maior substring com todas as letras iguais depois das trocas.","exemplo":"character_replacement(\"AABABBA\", 1) == 4","dica":"Janela válida se (tamanho - frequência da letra mais comum) <= k. Se não for, avance o início.","complexidade":"O(n) tempo"},{"id":"p14_valid_parentheses","topico":"Pilha","titulo":"Valid Parentheses","enunciado":"Devolva true se a string com ()[]{} está balanceada e na ordem certa.","exemplo":"is_valid(\"([]){}\") == true","dica":"Empilhe o fechamento esperado ao ver uma abertura; ao ver um fechamento, ele tem que ser o topo da pilha.","complexidade":"O(n) tempo, O(n) espaço"},{"id":"p15_min_stack","topico":"Pilha","titulo":"Min Stack","enunciado":"Implemente uma pilha com push, pop, top e get_min, todos em O(1).","exemplo":"push(3); push(1); get_min() == Some(1); pop(); get_min() == Some(3)","dica":"Guarde em cada posição o par (valor, mínimo até aqui).","complexidade":"O(1) por operação"},{"id":"p16_eval_rpn","topico":"Pilha","titulo":"Evaluate Reverse Polish Notation","enunciado":"Calcule uma expressão em notação polonesa reversa com + - * / (divisão inteira truncando para zero).","exemplo":"eval_rpn(&[\"2\",\"1\",\"+\",\"3\",\"*\"]) == 9","dica":"Números vão para a pilha. Operador: desempilhe b, depois a, e empilhe a op b. Cuidado com a ordem.","complexidade":"O(n) tempo"},{"id":"p17_daily_temperatures","topico":"Pilha","titulo":"Daily Temperatures","enunciado":"Para cada dia, quantos dias até uma temperatura maior? 0 se não houver.","exemplo":"daily_temperatures(&[73,74,75,71,69,72,76,73]) == [1,1,4,2,1,1,0,0]","dica":"Pilha monotônica decrescente de índices: ao achar um dia mais quente, resolva todos os menores no topo.","complexidade":"O(n) tempo"},{"id":"p18_queue_two_stacks","topico":"Fila","titulo":"Implement Queue using Stacks","enunciado":"Implemente uma fila (FIFO) usando só duas pilhas (Vec com push/pop). Operações: push, pop, peek, is_empty.","exemplo":"push(1); push(2); pop() == Some(1)","dica":"Pilha de entrada e pilha de saída. Só transfira da entrada para a saída quando a saída estiver vazia: custo amortizado O(1).","complexidade":"O(1) amortizado"},{"id":"p19_recent_counter","topico":"Fila","titulo":"Number of Recent Calls","enunciado":"ping(t) registra uma chamada no tempo t (ms, sempre crescente) e devolve quantas chamadas aconteceram em [t - 3000, t].","exemplo":"ping(1) == 1; ping(100) == 2; ping(3001) == 3; ping(3002) == 3","dica":"VecDeque: empurre t no fim e tire do começo tudo que for menor que t - 3000.","complexidade":"O(1) amortizado"},{"id":"p20_binary_search","topico":"Busca binária","titulo":"Binary Search","enunciado":"Em um slice ordenado, devolva o índice do alvo ou None.","exemplo":"search(&[-1,0,3,5,9,12], 9) == Some(4)","dica":"Intervalo [lo, hi). mid = lo + (hi - lo) / 2 para não estourar.","complexidade":"O(log n)"},{"id":"p21_search_rotated","topico":"Busca binária","titulo":"Search in Rotated Sorted Array","enunciado":"O array ordenado (sem repetidos) foi rotacionado num ponto desconhecido. Ache o índice do alvo em O(log n).","exemplo":"search_rotated(&[4,5,6,7,0,1,2], 0) == Some(4)","dica":"Em cada passo, uma das metades está ordenada. Veja se o alvo cabe nela; se não, vá para a outra.","complexidade":"O(log n)"},{"id":"p22_reverse_list","topico":"Lista ligada","titulo":"Reverse Linked List","enunciado":"Inverta uma lista simplesmente ligada (Option<Box<ListNode>>).","exemplo":"[1,2,3,4,5] → [5,4,3,2,1]","dica":"Três referências: anterior, atual, próximo. Com Box use take() para mover o next sem clonar.","complexidade":"O(n) tempo, O(1) espaço"},{"id":"p23_merge_two_lists","topico":"Lista ligada","titulo":"Merge Two Sorted Lists","enunciado":"Junte duas listas ordenadas numa só lista ordenada, reaproveitando os nós.","exemplo":"[1,2,4] + [1,3,4] → [1,1,2,3,4,4]","dica":"Recursão é a forma mais curta em Rust: o menor head vira o resultado e o next dele é o merge do resto.","complexidade":"O(n + m)"},{"id":"p24_remove_nth_from_end","topico":"Lista ligada","titulo":"Remove Nth Node From End","enunciado":"Remova o n-ésimo nó a partir do fim (n válido).","exemplo":"[1,2,3,4,5], n=2 → [1,2,3,5]","dica":"Conte o tamanho, depois ande até o nó anterior ao que sai. Em Rust, &mut Option<Box<_>> deixa você reescrever o link.","complexidade":"O(n)"},{"id":"p25_middle_node","topico":"Lista ligada","titulo":"Middle of the Linked List","enunciado":"Devolva o valor do nó do meio. Com tamanho par, o segundo do meio.","exemplo":"[1,2,3,4,5] → 3; [1,2,3,4,5,6] → 4","dica":"Ponteiro lento anda 1, rápido anda 2. Quando o rápido acaba, o lento está no meio.","complexidade":"O(n) tempo, O(1) espaço"},{"id":"p26_lru_cache","topico":"Lista duplamente ligada","titulo":"LRU Cache","enunciado":"Cache com capacidade fixa: get(k) e put(k, v) em O(1). Ao estourar, remove o menos usado recentemente. Use lista duplamente ligada + HashMap.","exemplo":"cap 2: put(1,1); put(2,2); get(1)==Some(1); put(3,3) remove a chave 2","dica":"Em Rust seguro, faça a lista dupla num Vec (arena) com índices prev/next em vez de ponteiros. HashMap guarda chave → índice.","complexidade":"O(1) por operação"},{"id":"p27_max_depth","topico":"Árvores","titulo":"Maximum Depth of Binary Tree","enunciado":"Devolva a profundidade máxima (número de nós no maior caminho raiz → folha).","exemplo":"[3,9,20,null,null,15,7] → 3","dica":"Recursão: 1 + max(profundidade(esq), profundidade(dir)). Árvore vazia = 0.","complexidade":"O(n) tempo, O(h) pilha"},{"id":"p28_invert_tree","topico":"Árvores","titulo":"Invert Binary Tree","enunciado":"Espelhe a árvore: troque esquerda e direita em todos os nós.","exemplo":"[4,2,7,1,3,6,9] → [4,7,2,9,6,3,1]","dica":"Recursão: inverta os filhos e troque-os com std::mem::swap.","complexidade":"O(n)"},{"id":"p29_level_order","topico":"Árvores","titulo":"Binary Tree Level Order Traversal (BFS)","enunciado":"Devolva os valores nível por nível, da esquerda para a direita.","exemplo":"[3,9,20,null,null,15,7] → [[3],[9,20],[15,7]]","dica":"BFS com VecDeque. Processe exatamente len() nós por volta para separar os níveis.","complexidade":"O(n)"},{"id":"p30_validate_bst","topico":"Árvores","titulo":"Validate Binary Search Tree","enunciado":"Devolva true se a árvore é uma BST válida (esquerda < nó < direita em toda a subárvore).","exemplo":"[2,1,3] → true; [5,1,4,null,null,3,6] → false","dica":"Não basta comparar com os filhos: passe limites (mínimo, máximo) na descida (DFS).","complexidade":"O(n)"},{"id":"p31_lca_bst","topico":"Árvores","titulo":"Lowest Common Ancestor of a BST","enunciado":"Numa BST, devolva o valor do menor ancestral comum de p e q (os dois existem).","exemplo":"BST [6,2,8,0,4,7,9,null,null,3,5], p=2, q=8 → 6","dica":"Use a propriedade da BST: se os dois são menores, vá para a esquerda; se maiores, direita; senão é o nó atual.","complexidade":"O(h)"},{"id":"p32_number_of_islands","topico":"Grafos","titulo":"Number of Islands (DFS/BFS)","enunciado":"Grade de b'1' (terra) e b'0' (água). Conte as ilhas (terra ligada na horizontal e vertical).","exemplo":"[\"11000\",\"11000\",\"00100\",\"00011\"] → 3","dica":"Para cada terra não visitada: conte +1 e afunde a ilha inteira com DFS (pilha) ou BFS (fila).","complexidade":"O(linhas × colunas)"},{"id":"p33_course_schedule","topico":"Grafos","titulo":"Course Schedule (ordenação topológica)","enunciado":"n cursos (0..n). Cada par (a, b) significa: para fazer a, precisa de b. Dá para fazer todos? (o grafo não pode ter ciclo)","exemplo":"n=2, [(1,0)] → true; n=2, [(1,0),(0,1)] → false","dica":"Algoritmo de Kahn: conte o grau de entrada, comece pelos de grau 0 numa fila e veja se processou os n.","complexidade":"O(V + E)"},{"id":"p34_shortest_path_grid","topico":"Grafos","titulo":"Shortest Path in a Grid (BFS)","enunciado":"Grade com 0 (livre) e 1 (parede). Menor número de passos de (0,0) até o canto inferior direito, andando nas 4 direções. None se impossível.","exemplo":"[[0,0,0],[1,1,0],[0,0,0]] → Some(4)","dica":"BFS dá o menor caminho em grafo sem pesos. Guarde a distância de cada célula ao entrar na fila.","complexidade":"O(linhas × colunas)"},{"id":"p35_climbing_stairs","topico":"Recursão","titulo":"Climbing Stairs (recursão com memo)","enunciado":"Subindo 1 ou 2 degraus por vez, de quantas formas se chega ao topo de n degraus?","exemplo":"climb_stairs(2) == 2; climb_stairs(3) == 3","dica":"f(n) = f(n-1) + f(n-2). A recursão pura é exponencial: guarde resultados (memo) ou faça de baixo para cima.","complexidade":"O(n)"},{"id":"p36_subsets","topico":"Recursão","titulo":"Subsets (backtracking)","enunciado":"Devolva todos os subconjuntos (sem repetidos na entrada). Cada um ordenado, e a lista ordenada.","exemplo":"subsets(&[1,2,3]) tem 8 subconjuntos, de [] a [1,2,3]","dica":"Para cada elemento: inclui ou não inclui. Backtracking: push, recursão, pop.","complexidade":"O(n · 2ⁿ)"},{"id":"p37_permutations","topico":"Recursão","titulo":"Permutations (backtracking)","enunciado":"Devolva todas as permutações (valores distintos), em ordem lexicográfica.","exemplo":"permute(&[1,2,3]) == [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]","dica":"Marque quem já está em uso (vetor de bool). Quando o caminho tem tamanho n, guarde.","complexidade":"O(n · n!)"},{"id":"p38_combination_sum","topico":"Recursão","titulo":"Combination Sum (backtracking)","enunciado":"Candidatos distintos e positivos; cada um pode ser usado várias vezes. Devolva as combinações que somam o alvo (cada uma ordenada, lista ordenada).","exemplo":"combination_sum(&[2,3,6,7], 7) == [[2,2,3],[7]]","dica":"Recursão a partir do índice atual (para não repetir combinações). Corte quando a soma passar do alvo.","complexidade":"Exponencial no pior caso"},{"id":"p39_kth_largest","topico":"Heap","titulo":"Kth Largest Element","enunciado":"Devolva o k-ésimo maior elemento (1 <= k <= len).","exemplo":"kth_largest(&[3,2,1,5,6,4], 2) == 5","dica":"Heap mínimo de tamanho k (BinaryHeap com Reverse): o topo no fim é a resposta.","complexidade":"O(n log k)"},{"id":"p40_merge_intervals","topico":"Arrays e hashing","titulo":"Merge Intervals","enunciado":"Junte os intervalos que se sobrepõem e devolva-os ordenados.","exemplo":"[(1,3),(2,6),(8,10),(15,18)] → [(1,6),(8,10),(15,18)]","dica":"Ordene pelo início. Se o próximo começa antes do fim do último juntado, estenda o fim.","complexidade":"O(n log n)"}];
 
 {
 const $=s=>document.querySelector(s);
@@ -398,7 +432,7 @@ const PRESSAO={
 const NOMES={rust:"Rust",web3:"Web3",solana:"Solana",sd:"System Design"};
 const LIBERA_SOLANA=.5;
 
-let S={codigo:{dia:1,feitos:[],resp:{}},xp:0,dias:[],cards:{},expl:{},apl:{},sd:{},sim:[],novosHoje:{d:"",n:0}};
+let S={dsa:{},dsaNovos:{d:"",n:0},pos:{},codigo:{dia:1,feitos:[],resp:{}},xp:0,dias:[],cards:{},expl:{},apl:{},sd:{},sim:[],novosHoje:{d:"",n:0}};
 let db=null,sample=null,dict=null,salvando=false,pendente=false,timerSalvar=null;
 
 /* ---------- estado ---------- */
@@ -446,7 +480,7 @@ function estacoes(){
     {nome:"Web3",cor:"var(--c-web3)",paradas:[["Conceitos","#revisar",fixacao("web3")],["Explicar","#explicar",ex("web3")],["Aplicar","#aplicar",ap("web3")]]},
     {nome:"Solana",cor:"var(--c-sol)",trava:sol?"Libera com 50% de Web3":"",paradas:[["Conceitos","#revisar",fixacao("solana"),sol],["Explicar","#explicar",ex("solana"),sol],["Aplicar","#aplicar",ap("solana"),sol],["Code review","#simular",0,true]]},
     {nome:"System Design",cor:"var(--c-sd)",paradas:[["Blocos","#revisar",fixacao("sd")],["Explicar","#explicar",ex("sd")],["Estimativas","#aplicar",ap("sd")],["URL","#design",sdp("url")],["Feed","#design",sdp("feed")],["Indexador","#design",sdp("indexer")],["Simulação","#simular",sim]]},
-    {nome:"AI Applied",cor:"var(--c-ai)",trava:"próxima versão",paradas:EM_BREVE.ai.map(n=>[n,"#mapa",0,true])},
+    TEM_POS?{nome:"AI Applied (pós)",cor:"var(--c-ai)",paradas:POS.filter(d=>d.prio===1).map(d=>[d.nome.replace(/ \(.*\)$/,"").split(" ").slice(0,2).join(" "),"#pos",posFeitas(d)/d.aulas.length])}:{nome:"AI Applied",cor:"var(--c-ai)",trava:"no painel do Claude",paradas:EM_BREVE.ai.map(n=>[n,"#mapa",0,true])},
     {nome:"FDE",cor:"var(--c-fde)",trava:"próxima versão",paradas:EM_BREVE.fde.map(n=>[n,"#mapa",0,true])}
   ];
 }
@@ -464,7 +498,8 @@ function renderTopo(){
   const tarefas=[
     ["Revisar",dev+nov?`${dev+nov} cards`:"Em dia",dev?`${dev} vencidos e ${nov} novos`:`${nov} cards novos`,"#revisar","var(--c-rust)"],
     ...(PWA?[["Aplicar",`${APLICAR.filter(a=>!bloqueado(a[1])&&S.apl[a[0]]===undefined).length} questões`,"Erros do compilador, estimativas, Web3","#aplicar","var(--c-sd)"]]:[["Código",`Dia ${String(S.codigo.dia).padStart(3,"0")}`,CURR[S.codigo.dia-1]?.[1]||"Desafio concluído","#codigo","var(--c-sd)"]]),
-    ["Explicar",`${EXPLICAR.filter(e=>!bloqueado(e[1])&&(!S.expl[e[0]]||S.expl[e[0]].nota<7)).length} temas`,"Escreva com suas palavras","#explicar","var(--c-web3)"],
+    TEM_POS?(()=>{const dv=posDevidas().length,px=posProxima();return ["Pós IA",dv?`${dv} revisões`:"Próxima aula",px?px[0].nome+": "+px[0].aulas[px[1]][1].replace(/^Aula \d+ — /,""):"Tudo estudado","#pos","var(--c-ai)"]})():["Explicar",`${EXPLICAR.filter(e=>!bloqueado(e[1])&&(!S.expl[e[0]]||S.expl[e[0]].nota<7)).length} temas`,"Escreva com suas palavras","#explicar","var(--c-ai)"],
+    (()=>{const dd=dsaDoDia();return ["DSA",dd?(dd.tipo==="revisão"?"Revisão":"1 problema"):"Feito hoje",dd?dd.p.titulo:"Meta de DSA cumprida","#dsa","var(--c-fde)"]})(),
     ["System Design",`${SD.filter(p=>(S.sd[p.id]?.nota??0)<7).length} problemas`,"URL, feed, indexador","#design","var(--c-sol)"]
   ];
   $("#hoje").innerHTML=tarefas.map(([t,n,d,h,c])=>`<a class="tarefa" href="${h}" style="--c:${c}"><span class="ponto"></span><span class="t"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="n">${esc(n)}</span></a>`).join("");
@@ -676,6 +711,102 @@ function renderSimular(){
   };
 }
 
+/* ---------- pós IA ---------- */
+const PRIO_NOME={1:"Prioridade 1",2:"Prioridade 2",3:"Prioridade 3"};
+const TEM_POS=POS.length>0;
+let posDisc=POS[0]?.id,posAula=null,posPerg=0;
+const aid=(d,i)=>d+"-"+i;
+function posDevidas(){const h=hoje();const r=[];POS.forEach(d=>d.aulas.forEach((a,i)=>{const st=S.pos[aid(d.id,i)];if(st&&st.feito&&st.due<=h)r.push([d,i])}));return r}
+function posFeitas(d){return d.aulas.filter((a,i)=>S.pos[aid(d.id,i)]?.feito).length}
+function posProxima(){for(const d of POS)for(let i=0;i<d.aulas.length;i++)if(!S.pos[aid(d.id,i)]?.feito)return [d,i];return null}
+function renderPos(){
+  const dev=posDevidas();
+  $("#posdiscs").innerHTML=POS.map(d=>`<button class="dchip${d.id===posDisc?" atual":""}" data-id="${d.id}"><b>${esc(d.nome)}</b><small>${PRIO_NOME[d.prio]} · ${posFeitas(d)}/${d.aulas.length}</small></button>`).join("");
+  $("#posdiscs").querySelectorAll(".dchip").forEach(b=>b.onclick=()=>{posDisc=b.dataset.id;posAula=null;renderPos()});
+  $("#posrev").innerHTML=dev.length?`<div class="painel"><b>Revisões de aulas para hoje (${dev.length})</b><div class="tr-etapas" style="margin-top:10px">${dev.slice(0,12).map(([d,i])=>`<button class="etapa" data-d="${d.id}" data-i="${i}">${esc(d.nome.split(" ")[0])} · ${esc(d.aulas[i][1].replace(/^Aula \d+ — /,"").slice(0,40))}</button>`).join("")}</div></div>`:"";
+  $("#posrev").querySelectorAll("button").forEach(b=>b.onclick=()=>{posDisc=b.dataset.d;posAula=+b.dataset.i;posPerg=0;renderPos();$("#posaula").scrollIntoView({behavior:"smooth"})});
+  const d=POS.find(x=>x.id===posDisc);let uni="";
+  $("#poslista").innerHTML=d.aulas.map((a,i)=>{const st=S.pos[aid(d.id,i)];const cab=a[0]!==uni?`<li class="uni">${esc(uni=a[0])}</li>`:"";
+    const est=!st?.feito?"":st.due<=hoje()?" rev":" ok";
+    return cab+`<li><button class="aula${est}${i===posAula?" atual":""}" data-i="${i}"><span class="bola"></span>${esc(a[1].replace(/^Aula (\d+) — /,"$1. "))}</button></li>`}).join("");
+  $("#poslista").querySelectorAll(".aula").forEach(b=>b.onclick=()=>{posAula=+b.dataset.i;posPerg=0;renderPos();if(innerWidth<720)$("#posaula").scrollIntoView({behavior:"smooth"})});
+  renderPosAula(d);
+}
+function renderPosAula(d){
+  const box=$("#posaula");
+  if(posAula==null){box.innerHTML=`<div class="vazio"><b>${esc(d.nome)}</b><p>${d.aulas.length} aulas. Escolha uma aula ao lado. O método: ler o material da aula, responder um checkpoint sem consultar, corrigir e marcar como estudada. A aula volta para revisão em 1, 3, 7, 14, 30 e 60 dias.</p><p class="dica">PDF: ${esc(d.pdf)} (pasta Documentos/personal_projects/pos-ia)</p></div>`;return}
+  const a=d.aulas[posAula],id=aid(d.id,posAula),st=S.pos[id]||{};
+  box.innerHTML=`<div class="painel"><small>${esc(a[0])}</small><h3>${esc(a[1])}</h3>
+  <p class="dica">1. Leia esta aula no PDF ${esc(d.pdf)}. 2. Feche o PDF e responda a um checkpoint. 3. Corrija e marque como estudada.</p>
+  ${a[2].length?`<h4>Objetivos</h4><ul>${a[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+  ${a[3].length?`<details><summary>Conceitos-chave (só depois de responder)</summary><ul>${a[3].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}
+  <h4>Checkpoint</h4><div class="tr-etapas">${a[4].map((q,k)=>`<button class="etapa${k===posPerg?" ok":""}" data-k="${k}">Pergunta ${k+1}</button>`).join("")}</div>
+  <p class="q-pos">${esc(a[4][posPerg]||"")}</p>
+  <div class="campo"><textarea id="postxt" rows="7" placeholder="Responda com suas palavras, sem consultar…"></textarea>${dict?'<button class="mic" id="posmic" type="button">Falar</button>':""}</div>
+  <div class="acoes"><button class="pri" id="poscorrigir">Corrigir</button><button id="posfeita">${st.feito?"Revisei esta aula":"Marcar como estudada"}</button></div>
+  <p class="dica">${st.feito?`Estudada${st.nota!=null?" · última nota "+esc(st.nota):""} · próxima revisão ${esc(st.due)}`:"Ainda não estudada"}</p><div id="posres"></div></div>`;
+  $("#postxt").value=(st.resp||{})[posPerg]||"";
+  $("#postxt").oninput=e=>{S.pos[id]=S.pos[id]||{};S.pos[id].resp=S.pos[id].resp||{};S.pos[id].resp[posPerg]=e.target.value;salvar()};
+  ligarMic("#posmic","#postxt");
+  box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{posPerg=+b.dataset.k;renderPosAula(d)});
+  const agendar=(nota)=>{const e=S.pos[id]||{};const ok=nota==null||nota>=7;const lvl=e.feito?(ok?Math.min((e.lvl??0)+1,INTERVALOS.length-1):0):0;S.pos[id]={...e,feito:true,lvl,due:somaDias(hoje(),INTERVALOS[lvl]),nota:nota??e.nota};};
+  $("#posfeita").onclick=()=>{const novo=!st.feito;agendar(null);ganhar(novo?15:5);renderPos()};
+  $("#poscorrigir").onclick=async()=>{
+    const txt=$("#postxt").value.trim();const res=$("#posres");if(txt.length<30){setStatus("Escreva pelo menos algumas frases antes de corrigir.");return}
+    res.innerHTML=`<p class="dica">Corrigindo…</p>`;
+    const pontos=[...a[2],...a[3]].slice(0,8);
+    const registrar=n=>{agendar(n);ganhar(n*3);renderPos();setStatus("Aula agendada para revisão.")};
+    try{const r=await avaliar(promptRubrica(`Disciplina da pós-graduação: ${d.nome}. Aula: ${a[1]}. A rubrica abaixo são os objetivos e conceitos-chave da aula; use-os como referência do conteúdo e avalie se a explicação está tecnicamente correta.`,a[4][posPerg],pontos,txt));mostrarAvaliacao(res,r);registrar(+r.nota||0);mostrarAvaliacao($("#posres"),r)}
+    catch(err){rubricaManual(res,pontos,n=>{registrar(n)})}
+  };
+}
+
+/* ---------- DSA ---------- */
+const DSA_NOVOS_DIA=1;
+let dsaAtual=null;
+function dsaDevidos(){const h=hoje();return DSA.filter(p=>S.dsa[p.id]&&S.dsa[p.id].due<=h)}
+function dsaDoDia(){
+  const dev=dsaDevidos();if(dev.length)return {p:dev[0],tipo:"revisão"};
+  if(S.dsaNovos.d!==hoje())S.dsaNovos={d:hoje(),n:0};
+  const novo=DSA.find(p=>!S.dsa[p.id]);
+  if(novo&&S.dsaNovos.n<DSA_NOVOS_DIA)return {p:novo,tipo:"novo"};
+  return null;
+}
+function renderDsa(){
+  const dia=dsaDoDia();
+  if(!dsaAtual)dsaAtual=dia?dia.p.id:(DSA.find(p=>!S.dsa[p.id])||DSA[0]).id;
+  const feitos=DSA.filter(p=>S.dsa[p.id]).length;
+  $("#dsatopo").innerHTML=`<div class="painel dsa-hoje"><div><small>${dia?(dia.tipo==="revisão"?"Revisão de hoje":"Problema novo de hoje"):"Meta de DSA de hoje cumprida"}</small><h3>${dia?esc(dia.p.titulo):"Volte amanhã ou escolha um problema abaixo"}</h3><p class="dica">${feitos} de ${DSA.length} problemas já resolvidos pelo menos uma vez · ${dsaDevidos().length} revisões pendentes</p></div>${dia&&dia.p.id!==dsaAtual?`<button class="pri" id="dsaabrirdia">Abrir</button>`:""}</div>`;
+  $("#dsaabrirdia")?.addEventListener("click",()=>{dsaAtual=dia.p.id;renderDsa()});
+  let top="";
+  $("#dsalista").innerHTML=DSA.map(p=>{const st=S.dsa[p.id];const cab=p.topico!==top?`<li class="uni">${esc(top=p.topico)}</li>`:"";const est=!st?"":st.due<=hoje()?" rev":" ok";
+    return cab+`<li><button class="aula${est}${p.id===dsaAtual?" atual":""}" data-id="${p.id}"><span class="bola"></span>${esc(p.id.slice(1,3))}. ${esc(p.titulo)}</button></li>`}).join("");
+  $("#dsalista").querySelectorAll(".aula").forEach(b=>b.onclick=()=>{dsaAtual=b.dataset.id;renderDsa();if(innerWidth<720)$("#dsaprob").scrollIntoView({behavior:"smooth"})});
+  const p=DSA.find(x=>x.id===dsaAtual),st=S.dsa[p.id]||{},cmd=`cargo test -p dsa ${p.id}`;
+  $("#dsaprob").innerHTML=`<div class="painel"><small>${esc(p.topico)}</small><h3>${esc(p.titulo)}</h3><p>${esc(p.enunciado)}</p><p><code>${esc(p.exemplo)}</code></p>
+  <details><summary>Dica</summary><p>${esc(p.dica)}</p></details><details><summary>Complexidade esperada</summary><p>${esc(p.complexidade)}</p></details>
+  <h4>Resolver no terminal</h4><p class="dica">Arquivo <code>dsa/src/${esc(p.id)}.rs</code> no repo learning-rust. Sem IA; cronômetro de 25 a 40 minutos.</p>
+  <ul class="cmds"><li><span>Rodar os testes deste problema</span><code>${esc(cmd)}</code><button type="button" id="dsacopiar">Copiar</button></li></ul>
+  <details><summary>Ou rascunhar aqui e pedir revisão</summary><textarea id="dsacod" class="codigo" rows="12" spellcheck="false"></textarea><div class="acoes"><button id="dsarevisar">Revisar com o Claude</button></div><div id="dsares"></div></details>
+  <h4>Como foi?</h4><div class="acoes"><button id="dsa-sem" class="pri">Resolvi sem dica</button><button id="dsa-com">Resolvi com dica</button><button id="dsa-nao">Não consegui</button></div>
+  <p class="dica">${st.due?`Próxima revisão: ${esc(st.due)} · resolvido ${st.vezes||1} vez(es)`:"Ainda não resolvido"}</p></div>`;
+  $("#dsacopiar").onclick=async e=>{try{await navigator.clipboard.writeText(cmd);e.target.textContent="Copiado"}catch(err){e.target.textContent="Selecione e copie"}};
+  const ta=$("#dsacod");ta.value=st.rasc||`// ${p.titulo}\n`;
+  ta.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();const a=ta.selectionStart;ta.value=ta.value.slice(0,a)+"    "+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=a+4}};
+  ta.oninput=()=>{S.dsa[p.id]=S.dsa[p.id]||{};S.dsa[p.id].rasc=ta.value;salvar()};
+  $("#dsarevisar").onclick=async()=>{const res=$("#dsares");res.innerHTML=`<p class="dica">Revisando…</p>`;
+    const prompt=`Você é um entrevistador de algoritmos revisando uma solução em Rust. Problema: ${p.titulo}. ${p.enunciado} Complexidade esperada: ${p.complexidade}.
+Código do candidato:
+"""${ta.value}"""
+Diga se compila (aponte erros E0xxx prováveis), se está correto (casos de borda), qual a complexidade de tempo e espaço e o que um entrevistador cobraria. Não reescreva a solução inteira. Responda SOMENTE JSON: {"nota": inteiro 0 a 10, "cobertos": ["acertos, curtos"], "faltando": ["erros e melhorias, curtos"], "feedback": "2 ou 3 frases"}`;
+    try{const a=await avaliar(prompt);mostrarAvaliacao(res,a)}catch(err){rubricaManual(res,[p.dica,"Complexidade: "+p.complexidade],()=>{res.innerHTML=`<p class="dica">Ok.</p>`})}};
+  const marcar=q=>{const e=S.dsa[p.id]||{};const novo=!e.due;let lvl=e.lvl??-1;lvl=q==="sem"?Math.min(lvl+1,INTERVALOS.length-1):q==="com"?Math.max(lvl,0):0;
+    const dias=q==="nao"?1:INTERVALOS[lvl];S.dsa[p.id]={...e,lvl,due:somaDias(hoje(),dias),vezes:(e.vezes||0)+1};
+    if(novo){if(S.dsaNovos.d!==hoje())S.dsaNovos={d:hoje(),n:0};S.dsaNovos.n++}
+    ganhar(q==="sem"?25:q==="com"?12:4);dsaAtual=null;renderDsa();setStatus(q==="nao"?"Volta amanhã. Leia a dica e tente de novo.":"Agendado para revisão.")};
+  $("#dsa-sem").onclick=()=>marcar("sem");$("#dsa-com").onclick=()=>marcar("com");$("#dsa-nao").onclick=()=>marcar("nao");
+}
+
 /* ---------- código ---------- */
 const CMDS=[["Abrir o desafio do dia no editor","trilha hoje --abrir"],["Rodar os testes a cada arquivo salvo","trilha watch"],["Conferir fmt, clippy e testes","trilha check"],["Fechar o dia: commit e push","trilha done --push"]];
 let exAtual="c1";
@@ -723,24 +854,27 @@ function ligarMic(btnSel,txtSel){
 }
 
 /* ---------- rotas ---------- */
-const VIEWS=["mapa","codigo","revisar","explicar","aplicar","design","simular"];
+const VIEWS=["mapa","pos","codigo","dsa","revisar","explicar","aplicar","design","simular"];
 function rota(){
   let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"mapa";
-  if(PWA&&v==="codigo")v="mapa";
-  const grupo={explicar:"explicar",aplicar:"explicar",design:"design",simular:"design"}[v]||v;
+  if(PWA&&v==="codigo")v="dsa";
+  if(!TEM_POS&&v==="pos")v="mapa";
+  const grupo={explicar:"explicar",aplicar:"explicar",design:"design",simular:"design",dsa:PWA?"dsa":"codigo"}[v]||v;
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("atual",a.getAttribute("href")==="#"+grupo));
   document.querySelectorAll(".seg a").forEach(a=>a.classList.toggle("atual",a.getAttribute("href")==="#"+v));
   window.scrollTo(0,0);
   if(v!=="simular")clearInterval(simTimer);
-  ({mapa:renderTopo,codigo:renderCodigo,revisar:()=>{filaCards=[];renderRevisar()},explicar:renderExplicar,aplicar:renderAplicar,design:renderDesign,simular:renderSimular})[v]();
+  ({mapa:renderTopo,pos:renderPos,dsa:renderDsa,codigo:renderCodigo,revisar:()=>{filaCards=[];renderRevisar()},explicar:renderExplicar,aplicar:renderAplicar,design:renderDesign,simular:renderSimular})[v]();
 }
 window.addEventListener("hashchange",rota);
 $("#filtro").onchange=e=>{filtroLinha=e.target.value;filaCards=[];renderRevisar()};
 
 /* ---------- PWA: backup e offline ---------- */
+if(!TEM_POS)document.querySelector('nav a[href="#pos"]')?.remove();
 if(PWA){
-  document.querySelector('nav a[href="#codigo"]')?.remove();
+  const nc=document.querySelector('nav a[href="#codigo"]');if(nc){nc.setAttribute("href","#dsa");nc.querySelector("span").textContent="DSA"}
+  document.querySelectorAll('#v-dsa .seg').forEach(x=>x.remove());
   const f=$("footer");
   f.insertAdjacentHTML("afterbegin",`<details class="backup"><summary>Backup do progresso</summary><p class="dica">O progresso fica salvo neste aparelho. Para levar para outro, copie o código aqui e cole no outro aparelho.</p><div class="acoes"><button type="button" id="bkcopiar">Copiar meu progresso</button></div><textarea id="bktxt" rows="3" placeholder="Cole aqui um backup para restaurar"></textarea><div class="acoes"><button type="button" id="bkrestaurar">Restaurar backup</button></div></details>`);
   $("#bkcopiar").onclick=async e=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);e.target.textContent="Copiado"}catch(err){$("#bktxt").value=t;e.target.textContent="Selecione o texto abaixo"}};
@@ -750,7 +884,7 @@ if(PWA){
 
 /* ---------- início ---------- */
 try{const l=localStorage.getItem("trilha-estado");if(l)S=Object.assign(S,JSON.parse(l))}catch(e){}
-S.codigo=Object.assign({dia:1,feitos:[],resp:{}},S.codigo||{});
+S.codigo=Object.assign({dia:1,feitos:[],resp:{}},S.codigo||{});S.pos=S.pos||{};S.dsa=S.dsa||{};S.dsaNovos=S.dsaNovos||{d:"",n:0};
 rota();
 (async()=>{
   const c=window.claude;if(!c||!c.use){setStatus(PWA?"Progresso salvo neste aparelho. Funciona offline.":"Progresso salvo só neste navegador.");return}
